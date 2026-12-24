@@ -41,7 +41,7 @@ if (isExternalUrl(profile.links.nullAuthority)) headerContacts.push(profile.link
     <div>
       <p class="font-mono text-xs text-ink">Living CV · Single Source of Truth</p>
       <p class="text-xs text-ink-muted mt-0.5">
-        Generated directly from <code class="font-mono text-ink-secondary">src/content/*</code>. Print &rarr; Save as PDF outputs a clean monochrome ATS resume.
+        Synced directly with the portfolio. Print &rarr; Save as PDF outputs a clean monochrome ATS resume.
       </p>
     </div>
     <div class="flex items-center gap-2.5 shrink-0">
@@ -69,7 +69,7 @@ if (isExternalUrl(profile.links.nullAuthority)) headerContacts.push(profile.link
         {profile.name}
       </h1>
       <p class="cv-muted text-sm text-ink-secondary mt-1">{profile.headline}</p>
-      <p class="cv-contacts cv-mono cv-muted font-mono text-xs text-ink-muted mt-2 flex flex-wrap gap-x-4 gap-y-1">
+      <p class="cv-contacts cv-mono cv-muted font-mono text-[10.5px] text-ink-muted mt-2 flex flex-wrap gap-x-2.5 gap-y-1">
         {
           headerContacts.map((item) => (
             <span class="whitespace-nowrap">{item}</span>
@@ -203,7 +203,9 @@ if (isExternalUrl(profile.links.nullAuthority)) headerContacts.push(profile.link
           cvHonors.map((honor) => (
             <li class="cv-entry">
               <strong class="text-ink font-medium">{honor.data.title}</strong>
-              {honor.data.period && !isTodo(honor.data.period) ? ` (${honor.data.period})` : ''}
+              {honor.data.period && !isTodo(honor.data.period) && !honor.data.title.includes(honor.data.period)
+                ? ` (${honor.data.period})`
+                : ''}
               {' — '}
               {honor.data.detail}
             </li>
