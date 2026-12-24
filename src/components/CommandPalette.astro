@@ -18,7 +18,6 @@ const items: PaletteItem[] = [
   { id: 'nav-projects', label: 'All Systems & Projects', group: 'Navigate', hint: '/projects', action: 'navigate', value: '/projects' },
   { id: 'nav-cv', label: 'Living CV (ATS & Print-Ready)', group: 'Navigate', hint: '/cv', action: 'navigate', value: '/cv' },
   { id: 'nav-now', label: 'Now & Trajectory', group: 'Navigate', hint: '/now', action: 'navigate', value: '/now' },
-  { id: 'nav-writing', label: 'Writing & Technical Notes', group: 'Navigate', hint: '/writing', action: 'navigate', value: '/writing' },
   ...projects.map((p) => ({
     id: `proj-${p.id}`,
     label: p.data.title,

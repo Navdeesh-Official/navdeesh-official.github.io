@@ -7,7 +7,6 @@ import {
   getNowEntry,
   getProfile,
   getPublications,
-  getPublishedWriting,
   getSortedHonors,
   getSortedProjects,
   getSortedSkills,
@@ -15,7 +14,7 @@ import {
   isExternalUrl,
 } from '../lib/content';
 
-const [profile, projects, trajectory, honors, skills, publications, writing, nowEntry] =
+const [profile, projects, trajectory, honors, skills, publications, nowEntry] =
   await Promise.all([
     getProfile(),
     getSortedProjects(),
@@ -23,7 +22,6 @@ const [profile, projects, trajectory, honors, skills, publications, writing, now
     getSortedHonors(),
     getSortedSkills(),
     getPublications(),
-    getPublishedWriting(),
     getNowEntry(),
   ]);
 
@@ -289,7 +287,7 @@ const additionalProjects = projects.filter((p) => !p.data.featured);
     </div>
   </section>
 
-  <!-- 04 / Now & Recent Notes -->
+  <!-- 04 / Now -->
   <section class="pt-14 sm:pt-16">
     <SectionHeader
       index={publications.length > 0 ? '05' : '04'}
@@ -310,33 +308,5 @@ const additionalProjects = projects.filter((p) => !p.data.featured);
         ))
       }
     </div>
-
-    {
-      writing.length > 0 && (
-        <div class="mt-10 pt-8 border-t border-border">
-          <div class="flex items-baseline justify-between mb-4">
-            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-              Recent Technical Notes
-            </h3>
-            <a href="/writing" class="font-mono text-xs text-ink-muted hover:text-ink">
-              All Writing &rarr;
-            </a>
-          </div>
-          <div class="divide-y divide-border border-y border-border">
-            {writing.slice(0, 3).map((post) => (
-              <a
-                href={`/writing/${post.id}`}
-                class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 py-3 hover:bg-surface/60 px-2 -mx-2"
-              >
-                <span class="text-sm text-ink">{post.data.title}</span>
-                <time class="font-mono text-xs tabular-nums text-ink-muted shrink-0">
-                  {post.data.date.toISOString().slice(0, 10)}
-                </time>
-              </a>
-            ))}
-          </div>
-        </div>
-      )
-    }
   </section>
 </BaseLayout>

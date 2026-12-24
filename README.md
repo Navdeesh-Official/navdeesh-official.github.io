@@ -26,6 +26,5 @@ All personal data lives under `src/content/` and is validated at build time via 
 - `src/content/honors/entries.json` — verified CTFs, hackathons, and awards
 - `src/content/skills/groups.json` — technical stack groups
 - `src/content/now/current.md` — current focus (`/now`)
-- `src/content/writing/*.md` — Markdown/MDX technical notes (`/writing` and `/rss.xml`)
 
 See [MAINTENANCE.md](./MAINTENANCE.md) for detailed instructions and PDF export tips.

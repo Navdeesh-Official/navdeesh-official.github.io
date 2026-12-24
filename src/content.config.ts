@@ -112,17 +112,6 @@ const publications = defineCollection({
   }),
 });
 
-const writing = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/writing' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    summary: z.string(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-  }),
-});
-
 const now = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/now' }),
   schema: z.object({
@@ -144,6 +133,5 @@ export const collections = {
   honors,
   skills,
   publications,
-  writing,
   now,
 };

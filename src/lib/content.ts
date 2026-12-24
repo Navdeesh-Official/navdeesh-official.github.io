@@ -50,11 +50,6 @@ export async function getPublications() {
   return entries.sort((a, b) => b.data.year.localeCompare(a.data.year));
 }
 
-export async function getPublishedWriting() {
-  const entries = await getCollection('writing', ({ data }) => !data.draft);
-  return entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-}
-
 export async function getNowEntry() {
   const entry = await getEntry('now', 'current');
   if (!entry) {

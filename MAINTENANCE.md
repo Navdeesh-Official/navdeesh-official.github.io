@@ -1,6 +1,6 @@
 # MAINTENANCE & LONGEVITY GUIDE
 
-This portfolio and living CV are built as a zero-backend static site powered by **Astro + TypeScript + Tailwind CSS v4**. Every piece of personal content lives in `src/content/` and is validated at build time via Zod schemas in `src/content.config.ts`. You should never need to edit UI components to update your work, CV, or writing.
+This portfolio and living CV are built as a zero-backend static site powered by **Astro + TypeScript + Tailwind CSS v4**. Every piece of personal content lives in `src/content/` and is validated at build time via Zod schemas in `src/content.config.ts`. You should never need to edit UI components to update your work or CV.
 
 ---
 
@@ -84,39 +84,19 @@ Saving the file automatically updates `/`, `/projects`, `/projects/my-new-system
 
 ---
 
-## 4. Publishing a Technical Note or Writeup (Obsidian-Compatible)
-
-Drop any `.md` or `.mdx` file into `src/content/writing/` with standard YAML frontmatter:
-
-```markdown
----
-title: "Benchmarking Quantized GGUF Models on Consumer Hardware"
-date: 2027-01-15
-summary: "Methodology and measurements comparing Q4_K_M vs Q8_0 throughput in llama-server."
-tags:
-  - "local-ai"
-  - "benchmarks"
-draft: false
----
-
-Write your note in standard Markdown. Set `draft: true` while editing to hide it from builds.
-```
-
----
-
-## 5. Updating Trajectory, Honors, Stack, Publications, or `/now`
+## 4. Updating Trajectory, Honors, Stack, Publications, or `/now`
 
 | What You Want to Update | File to Edit |
 | :--- | :--- |
 | **Education, Internships, Research Roles, Leadership** | `src/content/trajectory/entries.json` (set `kind` to `"Education"`, `"Leadership"`, `"Research"`, or `"Experience"`) |
-| **Olympiads, Hackathons, Fellowships, Awards, Languages** | `src/content/honors/entries.json` |
+| **CTFs, Hackathons, Awards** | `src/content/honors/entries.json` |
 | **Technical Stack Groups** | `src/content/skills/groups.json` |
 | **Research Papers, Preprints, Talks** | `src/content/publications/entries.json` (section auto-appears on `/` and `/cv` once non-empty) |
 | **Current Focus (`/now`)** | `src/content/now/current.md` |
 
 ---
 
-## 6. Exporting a Fresh ATS-Friendly PDF CV
+## 5. Exporting a Fresh ATS-Friendly PDF CV
 
 Because `/cv` renders directly from `src/content/*`, your resume never drifts from your portfolio:
 1. Open `/cv` in Chrome, Edge, or Firefox (locally via `npm run preview` or on your live site).
@@ -126,7 +106,7 @@ Because `/cv` renders directly from `src/content/*`, your resume never drifts fr
 
 ---
 
-## 7. Deployment (Zero-Maintenance Static Hosting)
+## 6. Deployment (Zero-Maintenance Static Hosting)
 
 The production build outputs pure static files into `dist/`.
 
