@@ -1,0 +1,64 @@
+---
+title: "JEE Visualizer"
+tagline: "Electron + Python media pipeline turning JEE questions into narrated, beat-synchronized explainer videos"
+summary: "Local-first desktop app (v0.3.0) combining Electron, TypeScript, Manim CE, HyperFrames, SymPy verification, edge-tts, FFmpeg, SQLite FTS5, and a bundled stdio MCP server."
+status: "Active"
+period: "2026 — Present"
+role: "Creator & Sole Engineer"
+domains:
+  - "Local AI"
+  - "Developer Tooling"
+  - "Mathematics & Physics"
+stack:
+  - "Electron"
+  - "TypeScript"
+  - "Python"
+  - "Manim CE"
+  - "HyperFrames"
+  - "SymPy"
+  - "edge-tts"
+  - "FFmpeg"
+  - "SQLite + FTS5"
+  - "MCP"
+featured: true
+order: 2
+showOnCv: true
+cvOrder: 2
+cvBullets:
+  - "Built JEE Visualizer v0.3.0 (Electron + Python sidecar), generating beat-synchronized 1080p30 explainer videos via Manim CE (Detailed mode) and HyperFrames HTML→MP4 (Fast mode)."
+  - "Added SymPy-verified numeric problem solving, independent reasoning re-checks, and per-beat edge-tts / FFmpeg audio-video alignment enforced within a 40 ms drift audit."
+  - "Implemented persistent resumable jobs, SQLite + FTS5 full-text library search, Windows DPAPI API-key encryption, and a bundled stdio MCP server for external coding agents."
+architectureLayers:
+  - layer: "Planning & Verification Layer"
+    detail: "Solves text/LaTeX/image JEE problems first; SymPy validates numeric answers while an independent re-solve checks reasoning-only steps before storyboarding."
+  - layer: "Dual Rendering Engine"
+    detail: "Detailed mode renders step-by-step Manim CE 1080p30 scenes; Fast mode generates kinetic HyperFrames HTML→MP4 explainers (50–100 s)."
+  - layer: "Narration & Sync Pipeline"
+    detail: "Synthesizes edge-tts audio per beat, measures with ffprobe, pads to exact 30 fps frame boundaries (1,600 samples/frame at 48 kHz), and audits sync within 40 ms."
+  - layer: "Library, Security & MCP"
+    detail: "Local SQLite + FTS5 searchable archive with in-app chaptered player, Windows DPAPI key encryption, zero-key sandboxed code execution, and a stdio MCP server."
+metrics:
+  - "Frame-aligned audio sync: 1,600 samples per frame at 48 kHz, per-beat audit threshold ≤ 40 ms."
+  - "Supports up to 6 image attachments per question, with persistent pause/resume reusing saved storyboards and narration."
+  - "Local-first storage with SQLite + FTS5 search and Windows DPAPI-encrypted credentials."
+links: []
+---
+
+## Problem
+
+Static text solutions rarely show *why* a multi-step JEE Physics or Mathematics derivation works, and generic AI video generators hallucinate equations and drift out of sync with narration.
+
+**JEE Visualizer** treats educational video generation as a verified compiler pipeline: solve and check the math first, synthesize narration to measure real timing, then render visuals locked directly to each audio beat.
+
+## System Architecture
+
+- **Two Rendering Modes:** *Detailed* uses **Manim CE** (1080p30, equations and geometric diagrams, 3–6 minutes), while *Fast* uses **HyperFrames** (HTML → MP4, 50–100 second kinetic explainers).
+- **Verified Planning:** Separate planner and coder model selection over a local router (`http://localhost:20128/v1`). Numeric answers are verified with **SymPy**; invalid storyboards trigger structured repair.
+- **Exact Audio-Video Synchronization:** Each beat is narrated with `edge-tts`, measured with `ffprobe`, padded to exact 30 fps frame boundaries (**1,600 samples per frame at 48 kHz**), concatenated and muxed via **FFmpeg** to a single 48 kHz AAC track, and checked against a **40 ms** per-beat drift limit.
+- **Local Library & Player:** SQLite + **FTS5** full-text search across titles, questions, transcripts, chapters, and tags, paired with an in-app player offering chapter markers, playback speed, and beat-driven captions.
+- **Agent Access via MCP:** A bundled stdio **Model Context Protocol (MCP)** server lets coding agents author storyboards and render locally directly into the same library index.
+
+## Technical Trade-offs
+
+- **Narration-First Timing vs. Fixed Scene Durations:** Measuring real `edge-tts` beat lengths before rendering eliminates awkward pauses and audio cutoffs at the cost of a two-stage pipeline.
+- **Strict Local-First Isolation:** API keys are encrypted with Windows DPAPI and stripped from the environment of generated Manim/HyperFrames code.

@@ -1,0 +1,69 @@
+---
+import { isTodo } from '../lib/content';
+
+interface Props {
+  email: string;
+  variant?: 'button' | 'inline';
+}
+
+const { email, variant = 'button' } = Astro.props;
+const pending = isTodo(email);
+---
+
+{
+  pending ? (
+    <span
+      class:list={[
+        'font-mono text-xs text-ink-muted',
+        variant === 'button' &&
+          'inline-flex items-center gap-2 border border-border bg-surface px-3.5 py-2',
+      ]}
+      title="Replace placeholder in src/content/profile/main.json"
+    >
+      Email: {email}
+    </span>
+  ) : (
+    <button
+      type="button"
+      data-copy-email={email}
+      class:list={[
+        'cursor-pointer font-mono text-xs transition-colors',
+        variant === 'button'
+          ? 'inline-flex items-center gap-2 border border-border bg-surface px-3.5 py-2 text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink'
+          : 'text-ink-secondary hover:text-ink underline underline-offset-4 decoration-border-strong',
+      ]}
+      aria-label={`Copy email address ${email}`}
+    >
+      <span data-copy-label>{email}</span>
+      <span
+        data-copy-status
+        class="text-[11px] uppercase tracking-wider text-ink-muted"
+      >
+        [Copy]
+      </span>
+    </button>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail;
+      const status = btn.querySelector<HTMLElement>('[data-copy-status]');
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        if (status) {
+          status.textContent = '[Copied]';
+          status.classList.add('text-ink');
+          window.setTimeout(() => {
+            status.textContent = '[Copy]';
+            status.classList.remove('text-ink');
+          }, 1500);
+        }
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,195 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProfile, getSortedProjects, isExternalUrl, isTodo } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getSortedProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const profile = await getProfile();
+const { Content } = await render(project);
+const {
+  title,
+  tagline,
+  status,
+  period,
+  role,
+  domains,
+  stack,
+  architectureLayers,
+  metrics,
+  links,
+} = project.data;
+---
+
+<BaseLayout
+  title={`${title} — ${profile.name}`}
+  description={project.data.summary}
+  currentPath={`/projects/${project.id}`}
+>
+  <nav aria-label="Breadcrumb" class="mb-8">
+    <a
+      href="/projects"
+      class="font-mono text-xs text-ink-muted hover:text-ink transition-colors"
+    >
+      &larr; All Systems
+    </a>
+  </nav>
+
+  <!-- Case Study Header -->
+  <header class="pb-8 border-b border-border">
+    <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs text-ink-muted mb-4">
+      <span class="inline-flex items-center gap-1.5 text-ink-secondary uppercase tracking-[0.12em]">
+        <span class="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true"></span>
+        {status}
+      </span>
+      <span aria-hidden="true">/</span>
+      <span class="tabular-nums">{period}</span>
+      <span aria-hidden="true">/</span>
+      <span>{role}</span>
+    </div>
+
+    <h1 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mb-3">
+      {title}
+    </h1>
+    <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[64ch]">
+      {tagline}
+    </p>
+
+    <!-- Metadata Bar -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 border border-border bg-surface p-4 sm:p-5">
+      <div>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-1.5">
+          Domains
+        </p>
+        <p class="font-mono text-xs text-ink-secondary">{domains.join(' · ')}</p>
+      </div>
+      <div>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-1.5">
+          Stack
+        </p>
+        <p class="font-mono text-xs text-ink-secondary leading-relaxed">{stack.join(', ')}</p>
+      </div>
+      <div>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-1.5">
+          Artifacts
+        </p>
+        <div class="flex flex-col gap-1">
+          {
+            links.length > 0 ? (
+              links.map((link) =>
+                isExternalUrl(link.url) ? (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono text-xs text-ink underline underline-offset-4 decoration-border-strong hover:decoration-ink"
+                  >
+                    {link.label} &nearr;
+                  </a>
+                ) : (
+                  <span class="font-mono text-xs text-ink-muted">
+                    {link.label}: {link.url}
+                  </span>
+                )
+              )
+            ) : (
+              <span class="font-mono text-xs text-ink-muted">Internal / Local Build</span>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Structured Architecture Layers Diagram -->
+  {
+    architectureLayers && architectureLayers.length > 0 && (
+      <section class="py-8 border-b border-border" aria-labelledby="arch-layers-heading">
+        <h2
+          id="arch-layers-heading"
+          class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-4"
+        >
+          Architecture Stack
+        </h2>
+        <div class="divide-y divide-border border border-border bg-surface/60">
+          {architectureLayers.map((item, idx) => (
+            <div class="grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-4 p-4">
+              <div class="font-mono text-xs text-ink flex items-baseline gap-2.5">
+                <span class="text-ink-muted tabular-nums">0{idx + 1}</span>
+                <span>{item.layer}</span>
+              </div>
+              <p class="text-sm text-ink-secondary leading-relaxed">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Verified Metrics Strip (If Present) -->
+  {
+    metrics && metrics.length > 0 && (
+      <section class="py-6 border-b border-border">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-3">
+          Measured Signals &amp; Verification Notes
+        </p>
+        <ul class="space-y-1.5 font-mono text-xs text-ink-secondary">
+          {metrics.map((metric) => (
+            <li class={isTodo(metric) ? 'text-ink-muted' : 'text-ink-secondary'}>
+              &mdash; {metric}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- MDX Deep-Dive Body -->
+  <article class="prose-editorial py-10">
+    <Content />
+  </article>
+
+  <!-- Prev / Next Case Study Navigation -->
+  <nav
+    aria-label="Adjacent case studies"
+    class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 border-t border-border"
+  >
+    <div>
+      {
+        prevProject && (
+          <a
+            href={`/projects/${prevProject.id}`}
+            class="block border border-border bg-surface/60 p-4 hover:border-border-strong transition-colors"
+          >
+            <span class="block font-mono text-[11px] text-ink-muted mb-1">&larr; Previous</span>
+            <span class="text-sm font-medium text-ink">{prevProject.data.title}</span>
+          </a>
+        )
+      }
+    </div>
+    <div class="sm:text-right">
+      {
+        nextProject && (
+          <a
+            href={`/projects/${nextProject.id}`}
+            class="block border border-border bg-surface/60 p-4 hover:border-border-strong transition-colors"
+          >
+            <span class="block font-mono text-[11px] text-ink-muted mb-1">Next &rarr;</span>
+            <span class="text-sm font-medium text-ink">{nextProject.data.title}</span>
+          </a>
+        )
+      }
+    </div>
+  </nav>
+</BaseLayout>

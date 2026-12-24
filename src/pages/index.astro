@@ -1,0 +1,342 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CopyEmailButton from '../components/CopyEmailButton.astro';
+import {
+  getNowEntry,
+  getProfile,
+  getPublications,
+  getPublishedWriting,
+  getSortedHonors,
+  getSortedProjects,
+  getSortedSkills,
+  getSortedTrajectory,
+  isExternalUrl,
+} from '../lib/content';
+
+const [profile, projects, trajectory, honors, skills, publications, writing, nowEntry] =
+  await Promise.all([
+    getProfile(),
+    getSortedProjects(),
+    getSortedTrajectory(),
+    getSortedHonors(),
+    getSortedSkills(),
+    getPublications(),
+    getPublishedWriting(),
+    getNowEntry(),
+  ]);
+
+const featuredProjects = projects.filter((p) => p.data.featured);
+const additionalProjects = projects.filter((p) => !p.data.featured);
+---
+
+<BaseLayout currentPath="/">
+  <!-- Above-the-Fold Identity & Signal Block -->
+  <section class="pb-14 sm:pb-16 border-b border-border">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-ink-muted mb-5">
+      <span class="inline-flex items-center gap-2 text-ink-secondary">
+        <span class="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true"></span>
+        {profile.location}
+      </span>
+      <span aria-hidden="true">/</span>
+      <span>{profile.stage}</span>
+    </div>
+
+    <h1 class="text-3xl sm:text-[2.65rem] font-semibold tracking-[-0.035em] leading-[1.08] text-ink mb-4">
+      {profile.name}
+    </h1>
+
+    <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[64ch] mb-3">
+      {profile.subheadline}
+    </p>
+
+    <p class="font-mono text-xs text-ink-muted leading-relaxed mb-7 max-w-[68ch]">
+      {profile.target}
+    </p>
+
+    <!-- Core Domains Strip -->
+    <div class="flex flex-wrap gap-2 mb-8">
+      {
+        profile.domains.map((domain) => (
+          <span class="border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-secondary">
+            {domain}
+          </span>
+        ))
+      }
+    </div>
+
+    <!-- Primary Actions (Zero-Friction Artifact Access) -->
+    <div class="flex flex-wrap items-center gap-2.5">
+      <a
+        href="#selected-systems"
+        class="inline-flex items-center gap-2 bg-ink px-4 py-2 font-mono text-xs font-medium text-canvas hover:opacity-90"
+      >
+        Inspect Systems &darr;
+      </a>
+      <a
+        href="/cv"
+        class="inline-flex items-center gap-2 border border-border-strong bg-surface px-4 py-2 font-mono text-xs text-ink hover:bg-surface-hover"
+      >
+        Living CV / PDF &rarr;
+      </a>
+      <CopyEmailButton email={profile.email} variant="button" />
+      {
+        isExternalUrl(profile.links.github) && (
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 border border-border bg-surface px-3.5 py-2 font-mono text-xs text-ink-secondary hover:border-border-strong hover:text-ink"
+          >
+            GitHub &nearr;
+          </a>
+        )
+      }
+      {
+        isExternalUrl(profile.links.linkedin) && (
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 border border-border bg-surface px-3.5 py-2 font-mono text-xs text-ink-secondary hover:border-border-strong hover:text-ink"
+          >
+            LinkedIn &nearr;
+          </a>
+        )
+      }
+      {
+        isExternalUrl(profile.links.nullAuthority) && (
+          <a
+            href={profile.links.nullAuthority}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 border border-border bg-surface px-3.5 py-2 font-mono text-xs text-ink-secondary hover:border-border-strong hover:text-ink"
+          >
+            nullauthority.live &nearr;
+          </a>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 01 / Selected Systems (Featured Engineering Case Studies) -->
+  <section id="selected-systems" class="py-14 sm:py-16 border-b border-border scroll-mt-16">
+    <SectionHeader
+      index="01"
+      title="Selected Systems"
+      actionLabel="All Systems"
+      actionHref="/projects"
+    />
+
+    <div class="grid gap-4">
+      {featuredProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
+
+    {
+      additionalProjects.length > 0 && (
+        <div class="mt-8">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-3">
+            Additional Builds
+          </p>
+          <div class="divide-y divide-border border-y border-border">
+            {additionalProjects.map((project) => (
+              <a
+                href={`/projects/${project.id}`}
+                class="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 py-4 hover:bg-surface/60 px-2 -mx-2 transition-colors"
+              >
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2.5">
+                    <h3 class="text-sm sm:text-[15px] font-medium text-ink group-hover:underline underline-offset-4 decoration-border-strong">
+                      {project.data.title}
+                    </h3>
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-ink-muted border border-border px-1.5 py-0.5">
+                      {project.data.status}
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-ink-secondary mt-1 max-w-[64ch]">
+                    {project.data.tagline}
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-ink-muted group-hover:text-ink shrink-0">
+                  Read &rarr;
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  <!-- 02 / Trajectory (Education, Leadership, & Future Research/Work) -->
+  <section class="py-14 sm:py-16 border-b border-border">
+    <SectionHeader
+      index="02"
+      title="Trajectory"
+      actionLabel="Full Living CV"
+      actionHref="/cv"
+    />
+
+    <div class="space-y-8">
+      {
+        trajectory.map((entry) => (
+          <article class="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-6">
+            <div class="font-mono text-xs text-ink-muted pt-0.5">
+              <div class="tabular-nums text-ink-secondary">{entry.data.period}</div>
+              <div class="mt-1 uppercase tracking-[0.12em] text-[10px]">{entry.data.kind}</div>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-ink tracking-[-0.015em]">
+                {entry.data.title}
+              </h3>
+              <p class="font-mono text-xs text-ink-secondary mt-0.5">
+                {entry.data.organization} · {entry.data.location}
+              </p>
+              <p class="text-sm text-ink-secondary leading-relaxed mt-2.5 max-w-[64ch]">
+                {entry.data.summary}
+              </p>
+              <ul class="mt-3 space-y-1.5 text-sm text-ink-secondary list-disc pl-4 marker:text-ink-muted">
+                {entry.data.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Optional Publications Section (Auto-Hidden While Empty) -->
+  {
+    publications.length > 0 && (
+      <section class="py-14 sm:py-16 border-b border-border">
+        <SectionHeader index="03" title="Publications & Talks" />
+        <div class="divide-y divide-border border-y border-border">
+          {publications.map((pub) => (
+            <div class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-medium text-ink">{pub.data.title}</h3>
+                <p class="font-mono text-xs text-ink-muted mt-1">
+                  {pub.data.authors.join(', ')} · {pub.data.venue} ({pub.data.year})
+                </p>
+              </div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                {pub.data.kind}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 03 / Academic Distinctions & Technical Stack -->
+  <section class="py-14 sm:py-16 border-b border-border">
+    <SectionHeader
+      index={publications.length > 0 ? '04' : '03'}
+      title="Distinctions & Technical Stack"
+    />
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div>
+        <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-4">
+          CTFs, Hackathons &amp; Awards
+        </h3>
+        <div class="divide-y divide-border border-y border-border">
+          {
+            honors.map((honor) => (
+              <div class="py-3.5">
+                <div class="flex items-baseline justify-between gap-3">
+                  <p class="text-sm font-medium text-ink">{honor.data.title}</p>
+                  <span class="font-mono text-[11px] tabular-nums text-ink-muted shrink-0">
+                    {honor.data.period}
+                  </span>
+                </div>
+                <p class="text-xs text-ink-secondary leading-relaxed mt-1">
+                  {honor.data.detail}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-4">
+          Core Technical Stack
+        </h3>
+        <div class="space-y-4">
+          {
+            skills.map((group) => (
+              <div class="border border-border bg-surface/60 p-4">
+                <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2.5">
+                  {group.data.category}
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  {group.data.items.map((item) => (
+                    <span class="border border-border bg-canvas px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / Now & Recent Notes -->
+  <section class="pt-14 sm:pt-16">
+    <SectionHeader
+      index={publications.length > 0 ? '05' : '04'}
+      title="Now"
+      actionLabel="Full Log"
+      actionHref="/now"
+    />
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {
+        nowEntry.data.focusAreas.map((area) => (
+          <div class="border border-border bg-surface/50 p-4">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-1.5">
+              {area.label}
+            </p>
+            <p class="text-sm text-ink-secondary leading-relaxed">{area.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      writing.length > 0 && (
+        <div class="mt-10 pt-8 border-t border-border">
+          <div class="flex items-baseline justify-between mb-4">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+              Recent Technical Notes
+            </h3>
+            <a href="/writing" class="font-mono text-xs text-ink-muted hover:text-ink">
+              All Writing &rarr;
+            </a>
+          </div>
+          <div class="divide-y divide-border border-y border-border">
+            {writing.slice(0, 3).map((post) => (
+              <a
+                href={`/writing/${post.id}`}
+                class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 py-3 hover:bg-surface/60 px-2 -mx-2"
+              >
+                <span class="text-sm text-ink">{post.data.title}</span>
+                <time class="font-mono text-xs tabular-nums text-ink-muted shrink-0">
+                  {post.data.date.toISOString().slice(0, 10)}
+                </time>
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

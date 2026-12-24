@@ -1,0 +1,28 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  actionLabel?: string;
+  actionHref?: string;
+  id?: string;
+}
+
+const { index, title, actionLabel, actionHref, id } = Astro.props;
+---
+
+<div id={id} class="flex items-baseline justify-between gap-4 border-b border-border pb-3 mb-6">
+  <h2 class="flex items-baseline gap-3 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+    <span class="tabular-nums text-ink-secondary">{index}</span>
+    <span>{title}</span>
+  </h2>
+  {
+    actionLabel && actionHref && (
+      <a
+        href={actionHref}
+        class="font-mono text-xs text-ink-muted hover:text-ink transition-colors"
+      >
+        {actionLabel} &rarr;
+      </a>
+    )
+  }
+</div>

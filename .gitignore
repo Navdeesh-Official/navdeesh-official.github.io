@@ -1,0 +1,28 @@
+# Build output
+dist/
+
+# Generated types
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.production
+
+# OS, shell cache & Editor
+.DS_Store
+Thumbs.db
+Microsoft/
+.vscode/
+.idea/
+
+# Local internal draft notes (not for public repo)
+RESEARCH_AND_BLUEPRINT.md

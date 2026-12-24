@@ -1,0 +1,287 @@
+---
+import { getProfile, getSortedProjects, isExternalUrl, isTodo } from '../lib/content';
+
+const profile = await getProfile();
+const projects = await getSortedProjects();
+
+interface PaletteItem {
+  id: string;
+  label: string;
+  group: string;
+  hint: string;
+  action: 'navigate' | 'external' | 'copy-email' | 'print-cv';
+  value: string;
+}
+
+const items: PaletteItem[] = [
+  { id: 'nav-home', label: 'Overview', group: 'Navigate', hint: '/', action: 'navigate', value: '/' },
+  { id: 'nav-projects', label: 'All Systems & Projects', group: 'Navigate', hint: '/projects', action: 'navigate', value: '/projects' },
+  { id: 'nav-cv', label: 'Living CV (ATS & Print-Ready)', group: 'Navigate', hint: '/cv', action: 'navigate', value: '/cv' },
+  { id: 'nav-now', label: 'Now & Trajectory', group: 'Navigate', hint: '/now', action: 'navigate', value: '/now' },
+  { id: 'nav-writing', label: 'Writing & Technical Notes', group: 'Navigate', hint: '/writing', action: 'navigate', value: '/writing' },
+  ...projects.map((p) => ({
+    id: `proj-${p.id}`,
+    label: p.data.title,
+    group: 'Case Studies',
+    hint: p.data.status,
+    action: 'navigate' as const,
+    value: `/projects/${p.id}`,
+  })),
+  {
+    id: 'act-print',
+    label: 'Print / Save CV as PDF',
+    group: 'Actions',
+    hint: 'PDF',
+    action: 'print-cv',
+    value: '/cv',
+  },
+];
+
+if (!isTodo(profile.email)) {
+  items.push({
+    id: 'act-email',
+    label: `Copy Email (${profile.email})`,
+    group: 'Actions',
+    hint: 'Clipboard',
+    action: 'copy-email',
+    value: profile.email,
+  });
+}
+
+if (isExternalUrl(profile.links.github)) {
+  items.push({
+    id: 'ext-github',
+    label: 'Open GitHub Profile (@Navdeesh-Official)',
+    group: 'External',
+    hint: 'External',
+    action: 'external',
+    value: profile.links.github,
+  });
+}
+
+if (isExternalUrl(profile.links.linkedin)) {
+  items.push({
+    id: 'ext-linkedin',
+    label: 'Open LinkedIn Profile',
+    group: 'External',
+    hint: 'External',
+    action: 'external',
+    value: profile.links.linkedin,
+  });
+}
+
+if (isExternalUrl(profile.links.academicArchive)) {
+  items.push({
+    id: 'ext-academic',
+    label: 'Open Academic Archive (navdeesh-school.github.io)',
+    group: 'External',
+    hint: 'External',
+    action: 'external',
+    value: profile.links.academicArchive,
+  });
+}
+
+if (isExternalUrl(profile.links.nullAuthority)) {
+  items.push({
+    id: 'ext-null',
+    label: 'Open Null Authority (nullauthority.live)',
+    group: 'External',
+    hint: 'External',
+    action: 'external',
+    value: profile.links.nullAuthority,
+  });
+}
+---
+
+<dialog
+  id="command-palette"
+  class="cmd-palette no-print m-auto w-[min(92vw,560px)] border border-border-strong bg-surface p-0 text-ink shadow-2xl"
+  aria-label="Command palette"
+>
+  <div class="flex items-center gap-3 border-b border-border px-4 py-3">
+    <span class="font-mono text-xs text-ink-muted select-none">&gt;_</span>
+    <input
+      id="cmd-input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Jump to page, case study, or action..."
+      class="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+      aria-label="Filter commands"
+    />
+    <kbd class="hidden sm:inline-block border border-border px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
+      ESC
+    </kbd>
+  </div>
+
+  <div
+    id="cmd-list"
+    role="listbox"
+    class="max-h-[340px] overflow-y-auto py-2"
+  >
+    {
+      items.map((item, idx) => (
+        <button
+          type="button"
+          role="option"
+          data-cmd-item
+          data-action={item.action}
+          data-value={item.value}
+          data-search={`${item.label} ${item.group} ${item.hint}`.toLowerCase()}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class="flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-2.5 text-left text-sm text-ink-secondary hover:bg-surface-hover hover:text-ink aria-selected:bg-surface-hover aria-selected:text-ink"
+        >
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-ink-muted w-20 shrink-0">
+              {item.group}
+            </span>
+            <span class="truncate">{item.label}</span>
+          </span>
+          <span class="font-mono text-[11px] text-ink-muted shrink-0">
+            {item.hint}
+          </span>
+        </button>
+      ))
+    }
+    <p id="cmd-empty" class="hidden px-4 py-6 text-center font-mono text-xs text-ink-muted">
+      No matching commands.
+    </p>
+  </div>
+
+  <div class="flex items-center justify-between border-t border-border px-4 py-2 font-mono text-[10px] text-ink-muted">
+    <span>↑↓ navigate · ↵ select</span>
+    <span id="cmd-feedback" class="text-ink-secondary">⌘K / Ctrl+K</span>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('command-palette') as HTMLDialogElement | null;
+  const input = document.getElementById('cmd-input') as HTMLInputElement | null;
+  const emptyEl = document.getElementById('cmd-empty');
+  const feedbackEl = document.getElementById('cmd-feedback');
+  const allButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-cmd-item]')
+  );
+
+  let activeIndex = 0;
+
+  function visibleButtons() {
+    return allButtons.filter((b) => !b.classList.contains('hidden'));
+  }
+
+  function setSelection(index: number) {
+    const visible = visibleButtons();
+    if (visible.length === 0) {
+      activeIndex = 0;
+      return;
+    }
+    activeIndex = (index + visible.length) % visible.length;
+    visible.forEach((btn, idx) => {
+      btn.setAttribute('aria-selected', idx === activeIndex ? 'true' : 'false');
+    });
+    visible[activeIndex]?.scrollIntoView({ block: 'nearest' });
+  }
+
+  function filterItems(query: string) {
+    const q = query.trim().toLowerCase();
+    let shown = 0;
+    allButtons.forEach((btn) => {
+      const hay = btn.dataset.search || '';
+      const match = !q || hay.includes(q);
+      btn.classList.toggle('hidden', !match);
+      if (match) shown++;
+    });
+    emptyEl?.classList.toggle('hidden', shown > 0);
+    setSelection(0);
+  }
+
+  function openPalette() {
+    if (!dialog) return;
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+    if (input) {
+      input.value = '';
+      filterItems('');
+      input.focus();
+    }
+  }
+
+  function closePalette() {
+    if (dialog?.open) dialog.close();
+  }
+
+  async function executeItem(btn: HTMLButtonElement) {
+    const action = btn.dataset.action;
+    const value = btn.dataset.value || '';
+
+    if (action === 'navigate') {
+      closePalette();
+      window.location.href = value;
+    } else if (action === 'external') {
+      closePalette();
+      window.open(value, '_blank', 'noopener,noreferrer');
+    } else if (action === 'copy-email') {
+      try {
+        await navigator.clipboard.writeText(value);
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Email copied to clipboard';
+          window.setTimeout(() => {
+            feedbackEl.textContent = '⌘K / Ctrl+K';
+          }, 1500);
+        }
+      } catch {
+        window.location.href = `mailto:${value}`;
+      }
+      window.setTimeout(closePalette, 350);
+    } else if (action === 'print-cv') {
+      closePalette();
+      if (window.location.pathname === '/cv' || window.location.pathname === '/cv/') {
+        window.print();
+      } else {
+        window.location.href = '/cv?print=1';
+      }
+    }
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (dialog?.open) {
+        closePalette();
+      } else {
+        openPalette();
+      }
+    }
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-open-palette]').forEach((trigger) => {
+    trigger.addEventListener('click', openPalette);
+  });
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) closePalette();
+  });
+
+  input?.addEventListener('input', () => {
+    filterItems(input.value);
+  });
+
+  input?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setSelection(activeIndex + 1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setSelection(activeIndex - 1);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      const visible = visibleButtons();
+      if (visible[activeIndex]) executeItem(visible[activeIndex]);
+    }
+  });
+
+  allButtons.forEach((btn) => {
+    btn.addEventListener('click', () => executeItem(btn));
+  });
+</script>

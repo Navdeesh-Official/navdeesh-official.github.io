@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProfile, getPublishedWriting } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedWriting();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const profile = await getProfile();
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={`${post.data.title} — ${profile.name}`}
+  description={post.data.summary}
+  currentPath={`/writing/${post.id}`}
+>
+  <nav aria-label="Breadcrumb" class="mb-8">
+    <a href="/writing" class="font-mono text-xs text-ink-muted hover:text-ink">
+      &larr; All Writing
+    </a>
+  </nav>
+
+  <header class="pb-8 border-b border-border mb-10">
+    <time
+      datetime={post.data.date.toISOString()}
+      class="block font-mono text-xs tabular-nums text-ink-muted mb-3"
+    >
+      {post.data.date.toISOString().slice(0, 10)}
+    </time>
+    <h1 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mb-3">
+      {post.data.title}
+    </h1>
+    <p class="text-base text-ink-secondary max-w-[64ch] leading-relaxed">
+      {post.data.summary}
+    </p>
+  </header>
+
+  <article class="prose-editorial">
+    <Content />
+  </article>
+</BaseLayout>

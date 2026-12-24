@@ -1,0 +1,190 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import '../styles/print.css';
+import CommandPalette from '../components/CommandPalette.astro';
+import { getProfile, isExternalUrl } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const profile = await getProfile();
+const {
+  title = `${profile.name} — ${profile.headline}`,
+  description = profile.seoDescription,
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : Astro.url.href;
+
+const navLinks = [
+  { label: 'Overview', href: '/' },
+  { label: 'Systems', href: '/projects' },
+  { label: 'Writing', href: '/writing' },
+  { label: 'Now', href: '/now' },
+  { label: 'CV', href: '/cv' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {currentPath === '/404' && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={profile.name} href="/rss.xml" />
+
+    <!-- OpenGraph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#050505" />
+  </head>
+  <body class="text-ink antialiased selection:bg-ink selection:text-canvas">
+    <a
+      href="#main-content"
+      class="no-print sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-canvas focus:px-3 focus:py-1.5 focus:font-mono focus:text-xs"
+    >
+      Skip to content
+    </a>
+
+    <header
+      data-site-header
+      class="no-print sticky top-0 z-30 border-b border-border bg-canvas/88 backdrop-blur-md"
+    >
+      <div class="mx-auto flex max-w-[920px] items-center justify-between gap-4 px-5 sm:px-8 h-14 lg:border-x lg:border-border">
+        <a
+          href="/"
+          class="font-mono text-xs sm:text-[13px] font-medium tracking-tight text-ink hover:opacity-80 shrink-0"
+        >
+          {profile.name}
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                class:list={[
+                  'px-2.5 py-1.5 font-mono text-xs transition-colors whitespace-nowrap',
+                  isActive(link.href)
+                    ? 'text-ink bg-surface border border-border'
+                    : 'text-ink-muted hover:text-ink border border-transparent',
+                ]}
+              >
+                {link.label}
+              </a>
+            ))
+          }
+          <button
+            type="button"
+            data-open-palette
+            class="ml-1 hidden sm:inline-flex cursor-pointer items-center gap-1.5 border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-muted hover:border-border-strong hover:text-ink"
+            aria-label="Open command palette"
+            title="Command Palette (Ctrl+K / Cmd+K)"
+          >
+            <span>⌘K</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main
+      id="main-content"
+      data-site-main
+      class="mx-auto max-w-[920px] px-5 sm:px-8 py-12 sm:py-16 lg:border-x lg:border-border min-h-[calc(100vh-8.5rem)]"
+    >
+      <slot />
+    </main>
+
+    <footer
+      data-site-footer
+      class="no-print border-t border-border"
+    >
+      <div class="mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 max-w-[920px] px-5 sm:px-8 py-6 lg:border-x lg:border-border font-mono text-xs text-ink-muted">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="text-ink-secondary">{profile.name}</span>
+          <span aria-hidden="true">·</span>
+          <span>{profile.location}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <a href="/cv" class="hover:text-ink">Living CV</a>
+          <a href="/now" class="hover:text-ink">Now</a>
+          {
+            isExternalUrl(profile.links.nullAuthority) && (
+              <a
+                href={profile.links.nullAuthority}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-ink"
+              >
+                Null Authority
+              </a>
+            )
+          }
+          {
+            isExternalUrl(profile.links.github) && (
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-ink"
+              >
+                GitHub
+              </a>
+            )
+          }
+          {
+            isExternalUrl(profile.links.academicArchive) && (
+              <a
+                href={profile.links.academicArchive}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-ink"
+              >
+                Academics
+              </a>
+            )
+          }
+          {
+            isExternalUrl(profile.links.linkedin) && (
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-ink"
+              >
+                LinkedIn
+              </a>
+            )
+          }
+          <a href="/rss.xml" class="hover:text-ink">RSS</a>
+        </div>
+      </div>
+    </footer>
+
+    <CommandPalette />
+  </body>
+</html>

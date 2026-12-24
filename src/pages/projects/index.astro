@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProfile, getSortedProjects } from '../../lib/content';
+
+const [profile, projects] = await Promise.all([getProfile(), getSortedProjects()]);
+const allDomains = Array.from(new Set(projects.flatMap((p) => p.data.domains)));
+---
+
+<BaseLayout
+  title={`Systems & Projects — ${profile.name}`}
+  description="Engineering case studies, local AI subsystems, developer tooling, cybersecurity engineering, and hardware experiments."
+  currentPath="/projects"
+>
+  <header class="pb-10 border-b border-border mb-10">
+    <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-3">
+      Archive / {projects.length} Entries
+    </p>
+    <h1 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mb-3">
+      Systems &amp; Engineering Case Studies
+    </h1>
+    <p class="text-sm sm:text-base text-ink-secondary max-w-[64ch] leading-relaxed">
+      Shipped subsystems, local AI tooling, competitive security engineering, and hardware experiments. Each entry documents the problem, architecture, and technical trade-offs.
+    </p>
+
+    <div
+      class="flex flex-wrap gap-2 mt-6"
+      role="group"
+      aria-label="Filter projects by domain"
+    >
+      <button
+        type="button"
+        data-domain-filter="ALL"
+        aria-pressed="true"
+        class="cursor-pointer border border-ink bg-ink px-2.5 py-1 font-mono text-[11px] text-canvas"
+      >
+        All ({projects.length})
+      </button>
+      {
+        allDomains.map((domain) => (
+          <button
+            type="button"
+            data-domain-filter={domain}
+            aria-pressed="false"
+            class="cursor-pointer border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-secondary hover:border-border-strong hover:text-ink"
+          >
+            {domain}
+          </button>
+        ))
+      }
+    </div>
+  </header>
+
+  <div id="projects-grid" class="grid gap-4">
+    {
+      projects.map((project) => (
+        <div data-project-domains={project.data.domains.join('|')}>
+          <ProjectCard project={project} />
+        </div>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-domain-filter]')
+  );
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-project-domains]')
+  );
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.domainFilter || 'ALL';
+
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.className = active
+          ? 'cursor-pointer border border-ink bg-ink px-2.5 py-1 font-mono text-[11px] text-canvas'
+          : 'cursor-pointer border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-secondary hover:border-border-strong hover:text-ink';
+      });
+
+      cards.forEach((card) => {
+        const domains = (card.dataset.projectDomains || '').split('|');
+        const visible = target === 'ALL' || domains.includes(target);
+        card.classList.toggle('hidden', !visible);
+      });
+    });
+  });
+</script>

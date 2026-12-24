@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #050505;
+  --color-surface: #0a0a0a;
+  --color-surface-hover: #121212;
+  --color-border: #1e1e1e;
+  --color-border-strong: #333333;
+  --color-ink: #f4f4f5;
+  --color-ink-secondary: #a1a1aa;
+  --color-ink-muted: #8a8a93;
+
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    background-image: radial-gradient(
+      65% 32% at 50% 0%,
+      rgba(255, 255, 255, 0.045) 0%,
+      rgba(255, 255, 255, 0.015) 45%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #f4f4f5;
+    color: #050505;
+  }
+
+  a,
+  button {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  :focus-visible {
+    outline: 1px solid #f4f4f5;
+    outline-offset: 2px;
+  }
+
+  /* Custom architectural monochrome scrollbar */
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background-color: var(--color-canvas);
+  }
+
+  html::-webkit-scrollbar-track {
+    background-color: var(--color-canvas);
+    border-left: 1px solid var(--color-border);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #2c2c31;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #5a5a63;
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-ink-secondary);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background-color: var(--color-canvas);
+  }
+
+  /* Slimmer scrollbar inside command palette and code blocks */
+  #cmd-list::-webkit-scrollbar,
+  .prose-editorial pre::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  #cmd-list::-webkit-scrollbar-track,
+  .prose-editorial pre::-webkit-scrollbar-track {
+    background-color: var(--color-surface);
+  }
+
+  #cmd-list::-webkit-scrollbar-thumb,
+  .prose-editorial pre::-webkit-scrollbar-thumb {
+    border: 1.5px solid transparent;
+    background-clip: content-box;
+  }
+
+  /* Thin subtle scrollbar for horizontal mobile nav overflow */
+  header nav::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  header nav::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  header nav::-webkit-scrollbar-thumb {
+    background-color: #2c2c31;
+    border: none;
+  }
+
+  /* Firefox fallback without overriding Chromium ::-webkit-scrollbar */
+  @supports not selector(::-webkit-scrollbar) {
+    html,
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #3a3a40 var(--color-canvas);
+    }
+
+    #cmd-list,
+    .prose-editorial pre {
+      scrollbar-color: #3a3a40 var(--color-surface);
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial prose styling for MDX case studies & technical notes */
+.prose-editorial {
+  color: var(--color-ink-secondary);
+  font-size: 0.96875rem;
+  line-height: 1.72;
+  max-width: 68ch;
+}
+
+.prose-editorial > * + * {
+  margin-top: 1.15rem;
+}
+
+.prose-editorial h2 {
+  color: var(--color-ink);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.prose-editorial h3 {
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-editorial strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prose-editorial ul {
+  list-style-type: disc;
+}
+
+.prose-editorial ol {
+  list-style-type: decimal;
+}
+
+.prose-editorial li::marker {
+  color: var(--color-ink-muted);
+}
+
+.prose-editorial code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.prose-editorial pre {
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.prose-editorial pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.prose-editorial a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-border-strong);
+}
+
+.prose-editorial a:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+/* Native dialog command palette backdrop */
+dialog.cmd-palette::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

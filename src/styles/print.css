@@ -1,0 +1,108 @@
+/* Dedicated ATS-friendly @media print stylesheet for /cv */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0.5in 0.55in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    font-family: "Inter Variable", "Inter", system-ui, -apple-system, Arial, sans-serif !important;
+    font-size: 9.5pt !important;
+    line-height: 1.38 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    scrollbar-gutter: auto !important;
+  }
+
+  .no-print,
+  header[data-site-header],
+  footer[data-site-footer],
+  dialog.cmd-palette {
+    display: none !important;
+  }
+
+  main[data-site-main] {
+    max-width: 100% !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cv-sheet {
+    background: #ffffff !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+  }
+
+  .cv-sheet h1 {
+    font-size: 18pt !important;
+    color: #000000 !important;
+    letter-spacing: -0.02em !important;
+    margin-bottom: 2pt !important;
+  }
+
+  .cv-sheet h2 {
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+    border-bottom: 0.75pt solid #000000 !important;
+    padding-bottom: 2pt !important;
+    margin-top: 11pt !important;
+    margin-bottom: 6pt !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .cv-sheet h3 {
+    font-size: 10pt !important;
+    font-weight: 600 !important;
+    color: #000000 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .cv-entry {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 7pt !important;
+  }
+
+  .cv-muted {
+    color: #3a3a3a !important;
+  }
+
+  .cv-mono {
+    font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace !important;
+    font-size: 8.2pt !important;
+  }
+
+  .cv-sheet a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  .cv-sheet ul {
+    margin-top: 2.5pt !important;
+    margin-bottom: 0 !important;
+    padding-left: 14pt !important;
+  }
+
+  .cv-sheet li {
+    margin-bottom: 2pt !important;
+    color: #111111 !important;
+  }
+
+  .cv-divider {
+    border-color: #cccccc !important;
+  }
+}

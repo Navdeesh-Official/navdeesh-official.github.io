@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  getCvProjects,
+  getProfile,
+  getPublications,
+  getSortedHonors,
+  getSortedSkills,
+  getSortedTrajectory,
+  isExternalUrl,
+  isTodo,
+} from '../lib/content';
+
+const [profile, trajectory, cvProjects, honors, skills, publications] = await Promise.all([
+  getProfile(),
+  getSortedTrajectory(),
+  getCvProjects(),
+  getSortedHonors(),
+  getSortedSkills(),
+  getPublications(),
+]);
+
+const cvTrajectory = trajectory.filter((t) => t.data.showOnCv);
+const cvHonors = honors.filter((h) => h.data.showOnCv);
+const cvPublications = publications.filter((p) => p.data.showOnCv);
+
+const headerContacts: string[] = [profile.location];
+if (!isTodo(profile.email)) headerContacts.push(profile.email);
+if (isExternalUrl(profile.links.github)) headerContacts.push(profile.links.github.replace(/^https?:\/\//, ''));
+if (isExternalUrl(profile.links.linkedin)) headerContacts.push(profile.links.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''));
+if (isExternalUrl(profile.links.nullAuthority)) headerContacts.push(profile.links.nullAuthority.replace(/^https?:\/\//, ''));
+---
+
+<BaseLayout
+  title={`Curriculum Vitae — ${profile.name}`}
+  description={`Single-source-of-truth living CV for ${profile.name}. Print or save as an ATS-friendly PDF directly from the browser.`}
+  currentPath="/cv"
+>
+  <!-- Screen-Only Action Toolbar -->
+  <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-border bg-surface p-4 mb-8">
+    <div>
+      <p class="font-mono text-xs text-ink">Living CV · Single Source of Truth</p>
+      <p class="text-xs text-ink-muted mt-0.5">
+        Generated directly from <code class="font-mono text-ink-secondary">src/content/*</code>. Print &rarr; Save as PDF outputs a clean monochrome ATS resume.
+      </p>
+    </div>
+    <div class="flex items-center gap-2.5 shrink-0">
+      <button
+        type="button"
+        id="print-cv-btn"
+        class="cursor-pointer bg-ink px-4 py-2 font-mono text-xs font-medium text-canvas hover:opacity-90"
+      >
+        Print / Save PDF
+      </button>
+      <a
+        href="/"
+        class="border border-border-strong bg-canvas px-3.5 py-2 font-mono text-xs text-ink-secondary hover:text-ink"
+      >
+        &larr; Portfolio
+      </a>
+    </div>
+  </div>
+
+  <!-- ATS-Compliant Single-Column Living CV Document -->
+  <article class="cv-sheet border border-border bg-surface/80 p-6 sm:p-10">
+    <!-- CV Header -->
+    <header class="cv-divider border-b border-border pb-4 mb-6">
+      <h1 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-ink">
+        {profile.name}
+      </h1>
+      <p class="text-sm text-ink-secondary mt-1">{profile.headline}</p>
+      <p class="cv-mono cv-muted font-mono text-xs text-ink-muted mt-2 flex flex-wrap gap-x-2.5 gap-y-1">
+        {
+          headerContacts.map((item, idx) => (
+            <span>
+              {idx > 0 && <span class="mr-2.5" aria-hidden="true">|</span>}
+              {item}
+            </span>
+          ))
+        }
+        {
+          isTodo(profile.email) && (
+            <span class="no-print">
+              <span class="mr-2.5" aria-hidden="true">|</span>
+              {profile.email}
+            </span>
+          )
+        }
+      </p>
+    </header>
+
+    <!-- Focus & Direction -->
+    <section class="mb-6">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink border-b border-border pb-1.5 mb-3">
+        Focus &amp; Direction
+      </h2>
+      <p class="text-sm text-ink-secondary leading-relaxed">
+        {profile.subheadline} {profile.target}.
+      </p>
+    </section>
+
+    <!-- Education & Leadership / Experience -->
+    <section class="mb-6">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink border-b border-border pb-1.5 mb-3">
+        Education &amp; Leadership
+      </h2>
+      <div class="space-y-4">
+        {
+          cvTrajectory.map((entry) => (
+            <div class="cv-entry">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-sm sm:text-[15px] font-semibold text-ink">
+                  {entry.data.organization} &mdash; {entry.data.title}
+                </h3>
+                <span class="cv-mono cv-muted font-mono text-xs tabular-nums text-ink-muted shrink-0">
+                  {entry.data.period}
+                </span>
+              </div>
+              <p class="cv-muted font-mono text-[11px] text-ink-muted mt-0.5">
+                {entry.data.location}
+              </p>
+              <ul class="mt-1.5 space-y-1 text-sm text-ink-secondary list-disc pl-4">
+                {entry.data.highlights.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Selected Engineering Systems -->
+    <section class="mb-6">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink border-b border-border pb-1.5 mb-3">
+        Selected Systems &amp; Engineering
+      </h2>
+      <div class="space-y-4">
+        {
+          cvProjects.map((project) => (
+            <div class="cv-entry">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-sm sm:text-[15px] font-semibold text-ink">
+                  <a href={`/projects/${project.id}`} class="hover:underline underline-offset-4">
+                    {project.data.title}
+                  </a>
+                  <span class="cv-muted font-normal text-xs text-ink-muted ml-2">
+                    ({project.data.stack.slice(0, 5).join(', ')})
+                  </span>
+                </h3>
+                <span class="cv-mono cv-muted font-mono text-xs tabular-nums text-ink-muted shrink-0">
+                  {project.data.period}
+                </span>
+              </div>
+              <ul class="mt-1.5 space-y-1 text-sm text-ink-secondary list-disc pl-4">
+                {project.data.cvBullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Publications & Talks (Auto-Hidden Until Populated) -->
+    {
+      cvPublications.length > 0 && (
+        <section class="mb-6">
+          <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink border-b border-border pb-1.5 mb-3">
+            Publications &amp; Talks
+          </h2>
+          <ul class="space-y-2 text-sm text-ink-secondary">
+            {cvPublications.map((pub) => (
+              <li class="cv-entry">
+                <strong class="text-ink font-medium">{pub.data.title}</strong>.{' '}
+                {pub.data.authors.join(', ')}. <span class="cv-muted">{pub.data.venue}, {pub.data.year}.</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <!-- Technical Skills -->
+    <section class="mb-6">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink border-b border-border pb-1.5 mb-3">
+        Technical Stack
+      </h2>
+      <div class="space-y-1.5 text-sm text-ink-secondary">
+        {
+          skills.map((group) => (
+            <p class="cv-entry">
+              <strong class="text-ink font-medium">{group.data.category}:</strong>{' '}
+              {group.data.items.join(', ')}
+            </p>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Honors, CTFs & Awards -->
+    <section>
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink border-b border-border pb-1.5 mb-3">
+        Honors, CTFs &amp; Awards
+      </h2>
+      <ul class="space-y-1.5 text-sm text-ink-secondary list-disc pl-4">
+        {
+          cvHonors.map((honor) => (
+            <li class="cv-entry">
+              <strong class="text-ink font-medium">{honor.data.title}</strong>
+              {honor.data.period && !isTodo(honor.data.period) ? ` (${honor.data.period})` : ''}
+              {' — '}
+              {honor.data.detail}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  const printBtn = document.getElementById('print-cv-btn');
+  printBtn?.addEventListener('click', () => window.print());
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('print') === '1') {
+    window.setTimeout(() => window.print(), 250);
+  }
+</script>

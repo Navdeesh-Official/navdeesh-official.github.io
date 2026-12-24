@@ -1,0 +1,112 @@
+[
+  {
+    "id": "talldwarf-ctf-2026",
+    "category": "Hackathon",
+    "title": "TallDwarf Hosting: Hosting Takeover CTF — 1st Position",
+    "issuer": "TallDwarf Hosting (International)",
+    "period": "Aug 2026",
+    "detail": "1st prize in the international CTF and cryptic event with Null Authority (6,993 points), awarded ₹10,000 cash prize.",
+    "order": 1,
+    "showOnCv": true
+  },
+  {
+    "id": "watchlist-ctf-2026",
+    "category": "Hackathon",
+    "title": "WATCHLIST CTF 2026 — 3rd Place",
+    "issuer": "XPOSEDORNOT (International)",
+    "period": "Sep 2026",
+    "detail": "3rd place in the 24-hour international digital investigation CTF across Forensics, OSINT, Recon, Lab, and Trivia ($250 cash prize).",
+    "order": 2,
+    "showOnCv": true
+  },
+  {
+    "id": "mythx-endgame-protocol-2026",
+    "category": "Hackathon",
+    "title": "MythX: An Endgame Protocol CTF — 3rd Position (Second Runner-up)",
+    "issuer": "KIET Deemed to be University, Ghaziabad",
+    "period": "Apr 2026",
+    "detail": "Second runner-up at the Cybersecurity Summit & Innovation Challenges; awarded ₹10,000 prize cheque (12 April 2026).",
+    "order": 3,
+    "showOnCv": true
+  },
+  {
+    "id": "xenium-cryptic-2026",
+    "category": "Hackathon",
+    "title": "Xenium [XE] Surprise (CTF × Cryptic Hunt) — 1st Position",
+    "issuer": "Indraprastha World School, Paschim Vihar (Unnat'26)",
+    "period": "May 2026",
+    "detail": "1st position and first-prize trophy in the [XE] Surprise cryptic and CTF event at Unnat 2026.",
+    "order": 4,
+    "showOnCv": true
+  },
+  {
+    "id": "prompt-craft",
+    "category": "Award",
+    "title": "Prompt Craft — 1st Place",
+    "issuer": "Prompt Craft",
+    "period": "2026",
+    "detail": "Awarded 1st place and trophy in the Prompt Craft AI debating, website creation, and pitching competition.",
+    "order": 5,
+    "showOnCv": true
+  },
+  {
+    "id": "breach-at-trix-2026",
+    "category": "Hackathon",
+    "title": "Breach@trix — 2nd Position",
+    "issuer": "Pyrotech Club, Tagore International School, Vasant Vihar (Ordin@trix 26.0)",
+    "period": "May 2026",
+    "detail": "2nd position and plaque in the Breach@trix cybersecurity event at the Ordin@Trix 26.0 inter-school tech festival.",
+    "order": 6,
+    "showOnCv": true
+  },
+  {
+    "id": "event-horizon-oxamite",
+    "category": "Award",
+    "title": "Event Horizon Data Science Competition — 2nd Prize",
+    "issuer": "Oxamite V5.0",
+    "period": "2026",
+    "detail": "2nd prize and trophy in the Event Horizon data science competition using Python, NumPy, Pandas, and Matplotlib.",
+    "order": 7,
+    "showOnCv": true
+  },
+  {
+    "id": "cipher-flux",
+    "category": "Hackathon",
+    "title": "CipherFlux Prompt-a-thon — Rank 2",
+    "issuer": "CipherFlux",
+    "period": "2026",
+    "detail": "Secured Rank 2 in the CipherFlux Prompt-a-thon for technical execution and problem-solving.",
+    "order": 8,
+    "showOnCv": true
+  },
+  {
+    "id": "teen-video-challenge-2025",
+    "category": "Award",
+    "title": "Global Spotlight Award (2nd Runner-up) — Teen Video Challenge 2025",
+    "issuer": "International Teen Video Challenge",
+    "period": "2025",
+    "detail": "International recognition earning the Global Spotlight Award (2nd Runner-up).",
+    "order": 9,
+    "showOnCv": true
+  },
+  {
+    "id": "hackzero-2026",
+    "category": "Hackathon",
+    "title": "HackZero'26 CTF — Position #10",
+    "issuer": "OWASP VIT Bhopal",
+    "period": "2026",
+    "detail": "Achieved position #10 contributing to a final team score of 7,900.",
+    "order": 10,
+    "showOnCv": true
+  },
+  {
+    "id": "kashi-ctf-2026",
+    "category": "Hackathon",
+    "title": "Kashi CTF — Position #44",
+    "issuer": "Club of Programmers, IIT (BHU) Varanasi",
+    "period": "2026",
+    "detail": "Secured position #44 in Kashi CTF organized by the Club of Programmers, IIT (BHU) Varanasi.",
+    "order": 11,
+    "showOnCv": true
+  }
+]

@@ -1,0 +1,80 @@
+---
+title: "Nothing"
+tagline: "Open-source Windows AI desktop agent with Computer Use, Live Voice memory, and local llama.cpp inference"
+summary: "Native C# / .NET 10 WPF desktop agent (v2.0.2, MIT) combining Windows UI Automation, Chrome DevTools Protocol, WinRT OCR, local Whisper dictation, llama.cpp inference, Skydive-style floating overlays, and direct ChatGPT OAuth PKCE sign-in."
+status: "Shipped"
+period: "Dec 2026 — Present"
+role: "Creator & Maintainer"
+domains:
+  - "Local AI"
+  - "Systems Engineering"
+  - "Windows Internals"
+stack:
+  - "C#"
+  - ".NET 10"
+  - "WPF"
+  - "COM UIA3"
+  - "Chrome DevTools Protocol"
+  - "WinRT OCR"
+  - "llama.cpp"
+  - "Whisper"
+  - "OAuth 2.0 PKCE"
+featured: true
+order: 1
+showOnCv: true
+cvOrder: 1
+cvBullets:
+  - "Released Nothing v2.0.2 (MIT), an open-source 64-bit Windows 10/11 AI desktop agent built in C# / .NET 10 WPF with Computer Use, floating overlays, real-time camera games, and direct ChatGPT OAuth 2.0 PKCE sign-in (Windows DPAPI encrypted)."
+  - "Architected multi-tier desktop perception combining Windows UI Automation, direct Chrome DevTools Protocol (CDP), WinRT OCR fallback, and Set-of-Mark vision with RAM-only live perception and double-tap Esc hardware interrupt."
+  - "Benchmarked local Qwen3.8-2B-Q4_K_M inference via llama-server on GTX 1650 (Vulkan1) at 71.5–72.5 tok/s decode and 81.0% warm prompt-cache hit rate, identifying UIA2 cross-process RPC bottlenecks (353–361 ms avg) and 44.6% single-core layered-overlay CPU overhead for targeted refactor."
+architectureLayers:
+  - layer: "Input & Voice Layer"
+    detail: "Local Whisper / Parakeet TDT dictation pipeline, neural TTS with barge-in, and RAM-only UI Navigation Graph tracking visited URLs and controls during live calls."
+  - layer: "Perception & Grounding Layer"
+    detail: "Multi-tier screen state extraction combining Windows UI Automation, direct Chrome DevTools Protocol (CDP) DOM inspection, WinRT OCR fallback, and Set-of-Mark vision."
+  - layer: "Inference & Auth Layer"
+    detail: "Offline llama.cpp / llama-server runtime (Vulkan GPU or CPU) with dynamic SystemHardwareInfo model sizing, plus direct ChatGPT OAuth 2.0 PKCE and multi-provider API support."
+  - layer: "Execution & Overlay Layer"
+    detail: "Native WPF desktop host dispatching actions with SafetyGuard approvals, undo stack, reusable routines, and Skydive-style floating labels, timers, checklists, and live RPS scoreboards."
+metrics:
+  - "Release v2.0.2 published on GitHub (MIT license, 64-bit Windows 10/11, zero telemetry, RAM-only live perception)."
+  - "Baseline local inference audit (2026-12-19, GTX 1650 4 GB Vulkan1, Qwen3.8-2B-Q4_K_M): 71.5–72.5 tok/s decode, 580.9–621.2 ms warm turn total, 81.0% prompt-cache hit rate."
+  - "Baseline UIA2 snapshot audit: Chrome 353.3 ms avg, File Explorer 361.0 ms avg, Notepad 131.9 ms avg; PrintWindow + WinRT OCR: Chrome 154.4 ms, File Explorer 90.4 ms, Notepad 36.5 ms."
+  - "Baseline SendUnicodeText (40 chars): 603.1 ms (~15.1 ms/char); fullscreen WS_EX_LAYERED aura overlay: 44.6% of 1 CPU core at ~145 fps."
+links:
+  - label: "GitHub Repository"
+    url: "https://github.com/Navdeesh-Official/Nothing"
+  - label: "Latest Release (v2.0.2)"
+    url: "https://github.com/Navdeesh-Official/Nothing/releases/latest"
+---
+
+## Problem
+
+Most desktop computer-use agents stream continuous full-screen screenshots to cloud multimodal APIs. That introduces high per-action latency, recurring API cost, and unnecessary privacy exposure on personal Windows machines.
+
+**Nothing** takes a local-first approach: inspect the OS through native accessibility and browser protocols first, support both offline `llama.cpp` GGUF models and direct user-owned ChatGPT OAuth 2.0 PKCE login, keep live perception strictly in RAM, and expose zero telemetry.
+
+## System Architecture
+
+Nothing ships as a unified **C# / .NET 10 WPF** desktop application covering:
+
+1. **Computer Use Automation:** Multi-tier grounding across Windows UI Automation, Chrome DevTools Protocol (CDP), WinRT OCR fallback, and Set-of-Mark vision — guarded by `SafetyGuard` approvals, scoped permissions, an undo stack, reusable routines with `{{variables}}`, and a double-tap `Esc` hardware interrupt.
+2. **Inference & Direct OAuth:** Hardware-adaptive offline `llama.cpp` (`llama-server`) sizing via `SystemHardwareInfo` (GPU VRAM, RAM, CPU threads) alongside direct ChatGPT subscription login using OAuth 2.0 PKCE (`S256`) with tokens encrypted via Windows DPAPI, plus OpenAI, Anthropic, Gemini, OpenRouter, Groq, DeepSeek, Ollama, and LM Studio providers.
+3. **Skydive Overlays & Permanent Widgets:** Centered floating labels, remembered anchor positions, pinned sticky notes, counters, dual-player live Rock-Paper-Scissors scoreboards, timers, clocks, and interactive checklists.
+4. **Live Voice Working Memory:** Whisper / Parakeet TDT speech-to-text, neural TTS with natural barge-in, and a RAM-only UI Navigation Graph that remembers both AI clicks and user clicks during a session.
+
+## Measured Performance Audit (2026-12-19)
+
+Before refactoring the grounding and overlay pipelines, a standalone PerMonitorV2-DPI-aware baseline benchmark was executed on **NVIDIA GeForce GTX 1650 (4096 MiB VRAM, Vulkan1)** at **1920×1080 (125% DPI)** running `Qwen3.8-2B-Q4_K_M.gguf`:
+
+- **Legacy UIA2 Traversal:** Chrome averaged **353.3 ms** (~1,842 cross-process COM RPCs), File Explorer **361.0 ms** (~1,906 RPCs), Notepad **131.9 ms** (~744 RPCs), and uninitialized Electron/Obsidian returned only 1 node (23.4 ms).
+- **PrintWindow + WinRT OCR:** Chrome **154.4 ms** (31.9 ms capture + 122.5 ms OCR), File Explorer **90.4 ms**, Obsidian **87.0 ms**, Notepad **36.5 ms**.
+- **Local `llama-server` (`Qwen3.8-2B-Q4_K_M`):** Cold turn **1,987.9 ms** (1,218 prompt tokens); warm turns **580.9–621.2 ms** at **71.5–72.5 tok/s** decode with **81.0%** prompt-cache hit rate (`--cache-ram 0 --no-slots` limited reuse).
+- **Input & Overlay Overhead:** `SendUnicodeText` took **603.1 ms** for 40 characters (~15.1 ms/char due to `Thread.Sleep(4)` timer quantization), and the fullscreen `WS_EX_LAYERED` aura overlay consumed **44.6%** of one CPU core at ~145 fps.
+
+These exact measurements drove the roadmap toward cached UIA3 MTA traversal, `WDA_EXCLUDEFROMCAPTURE` frame exclusion, tighter action schemas, `id_slot` prompt caching, and lightweight overlay composition.
+
+## Outcomes & Attribution
+
+- Open-source release **v2.0.2** published under the MIT license at `github.com/Navdeesh-Official/Nothing` with a 30-second 1080p launch film built from real UI components, GitHub issue/PR templates, and full documentation.
+- As transparently documented in the repository README, the implementation was built end to end with **Gemini Helium in Antigravity (Extra High effort)**, with manual real-world testing and verification driving every subsequent fix and UX release.

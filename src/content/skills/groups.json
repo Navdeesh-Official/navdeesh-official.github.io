@@ -1,0 +1,43 @@
+[
+  {
+    "id": "local-ai-ml",
+    "category": "Local AI, Media & Data",
+    "items": [
+      "llama.cpp / llama-server",
+      "Quantized GGUF Inference",
+      "Local Whisper & Parakeet TDT",
+      "Model Context Protocol (MCP)",
+      "Manim CE & SymPy",
+      "FFmpeg & edge-tts",
+      "NumPy, Pandas & Matplotlib"
+    ],
+    "order": 1
+  },
+  {
+    "id": "systems-languages",
+    "category": "Languages & Application Engineering",
+    "items": [
+      "C# / .NET 10 (WPF)",
+      "Python",
+      "TypeScript / JavaScript",
+      "Electron & Vite",
+      "Next.js, Prisma & Tailwind CSS",
+      "Three.js / WebGL 2",
+      "SQLite + FTS5",
+      "Playwright"
+    ],
+    "order": 2
+  },
+  {
+    "id": "platforms-security",
+    "category": "Platforms & Cybersecurity",
+    "items": [
+      "Windows 10/11 (COM UIA, WinRT OCR, DPAPI)",
+      "Chrome DevTools Protocol (CDP)",
+      "OAuth 2.0 PKCE",
+      "Linux & Automation",
+      "Web Exploitation, OSINT, Forensics & Reverse Engineering"
+    ],
+    "order": 3
+  }
+]

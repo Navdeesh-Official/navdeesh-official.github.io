@@ -1,0 +1,45 @@
+---
+title: "Null Horizon"
+tagline: "First-person WebGL 2 action and investigation game built with Three.js and Vite"
+summary: "Browser-based 3D action-investigation game (v2.0.0) using Three.js WebGL 2 rasterization, PBR materials, planar reflections, postprocessing, synthesized audio, and automated Node/Playwright QA checks."
+status: "Shipped"
+period: "Dec 2026"
+role: "Creator"
+domains:
+  - "Systems Engineering"
+  - "Graphics & WebGL"
+stack:
+  - "Three.js"
+  - "WebGL 2"
+  - "Vite"
+  - "JavaScript"
+  - "Playwright"
+  - "Node.js Test Runner"
+featured: false
+order: 4
+showOnCv: false
+cvBullets:
+  - "Built Null Horizon v2.0.0, a first-person 3D action and investigation game in Three.js / WebGL 2 with PBR materials, planar reflections, postprocessing, and synthesized audio."
+  - "Engineered offline route/traversal checks, Node unit tests, and automated Playwright smoke/QA verification scripts."
+architectureLayers:
+  - layer: "Rendering & Atmosphere"
+    detail: "Three.js WebGL 2 pipeline with physically based materials, environment maps, fog, weather, shadow maps, planar reflections, and postprocessing."
+  - layer: "Gameplay & Save Systems"
+    detail: "Multi-sector investigation campaign, directional audio clues, field log/recordings, rebindable controls, difficulty/accessibility settings, and localStorage checkpoints."
+  - layer: "Automated Verification"
+    detail: "Offline unit tests (node --test), route/traversal validators, production smoke tests, and FFmpeg-backed recording scripts."
+metrics:
+  - "16 automated test files in tests/ covering campaign, pacing, maneuvers, visibility, and stage transitions."
+  - "Runs locally with zero external paid API calls via a self-contained Node server launcher."
+links: []
+---
+
+## Overview
+
+**Null Horizon** is a first-person action and investigation game (v2.0.0) set in a city whose last train has been travelling for eight minutes since yesterday. Built as a self-contained browser experience launched via a local Node server, it requires no external services or API calls.
+
+## Technical Implementation
+
+- **Graphics:** Three.js (`0.187.0`) WebGL 2 rasterization with physically based materials, environment maps, dynamic fog/weather, shadow maps, offline ground occlusion, planar reflections, and a postprocessing pass.
+- **Audio & UI:** Synthesized directional voices and original local score, paired with accessibility controls (contrast, reticle, motion/flashes toggles, subtitles, and full key rebinding).
+- **Testing & QA:** Backed by Node's built-in test runner (`tests/*.test.mjs`), offline route and traversal validators (`tools/routes.mjs`, `tools/traverse.mjs`), and headless Chrome smoke/QA checks (`tools/smoke.mjs`).

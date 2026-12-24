@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getNowEntry, getProfile } from '../lib/content';
+
+const [profile, nowEntry] = await Promise.all([getProfile(), getNowEntry()]);
+const { Content } = await render(nowEntry);
+---
+
+<BaseLayout
+  title={`Now — ${profile.name}`}
+  description={`Current engineering focus, academic trajectory, and active priorities for ${profile.name}.`}
+  currentPath="/now"
+>
+  <header class="pb-10 border-b border-border mb-10">
+    <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-3">
+      Updated / <span class="tabular-nums text-ink-secondary">{nowEntry.data.updated}</span>
+    </p>
+    <h1 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mb-3">
+      {nowEntry.data.headline}
+    </h1>
+    <p class="text-sm sm:text-base text-ink-secondary max-w-[64ch] leading-relaxed">
+      {profile.availability}
+    </p>
+  </header>
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+    {
+      nowEntry.data.focusAreas.map((area, idx) => (
+        <div class="border border-border bg-surface/60 p-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2 flex items-center gap-2">
+            <span class="tabular-nums text-ink-secondary">0{idx + 1}</span>
+            <span>{area.label}</span>
+          </p>
+          <p class="text-sm text-ink-secondary leading-relaxed">{area.detail}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <article class="prose-editorial pt-6 border-t border-border">
+    <Content />
+  </article>
+</BaseLayout>
