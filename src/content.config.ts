@@ -49,6 +49,22 @@ const projects = defineCollection({
         z.object({
           layer: z.string(),
           detail: z.string(),
+          diagramLabel: z.string().optional(),
+          diagramLines: z.array(z.string()).optional(),
+        })
+      )
+      .optional(),
+    media: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          caption: z.string(),
+          kind: z.enum(['image', 'video']).default('image'),
+          aspect: z.enum(['16/10', '16/9']).default('16/10'),
+          poster: z.string().optional(),
+          width: z.number().optional(),
+          height: z.number().optional(),
         })
       )
       .optional(),
@@ -120,6 +136,7 @@ const now = defineCollection({
     focusAreas: z.array(
       z.object({
         label: z.string(),
+        summary: z.string().optional(),
         detail: z.string(),
       })
     ),

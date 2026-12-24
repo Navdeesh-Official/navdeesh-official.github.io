@@ -27,17 +27,17 @@ const pending = isTodo(email);
       type="button"
       data-copy-email={email}
       class:list={[
-        'cursor-pointer font-mono text-xs transition-colors',
+        'cursor-pointer font-mono transition-colors',
         variant === 'button'
-          ? 'inline-flex items-center gap-2 border border-border bg-surface px-3.5 py-2 text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink'
-          : 'text-ink-secondary hover:text-ink underline underline-offset-4 decoration-border-strong',
+          ? 'inline-flex items-center gap-1.5 border border-border bg-surface px-2.5 py-2 text-[11px] leading-none text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink whitespace-nowrap'
+          : 'text-xs text-ink-secondary hover:text-ink underline underline-offset-4 decoration-border-strong',
       ]}
       aria-label={`Copy email address ${email}`}
     >
       <span data-copy-label>{email}</span>
       <span
         data-copy-status
-        class="text-[11px] uppercase tracking-wider text-ink-muted"
+        class="text-[10px] uppercase tracking-wider text-ink-muted"
       >
         [Copy]
       </span>

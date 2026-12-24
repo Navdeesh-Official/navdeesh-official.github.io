@@ -19,20 +19,29 @@ const {
   currentPath = Astro.url.pathname,
 } = Astro.props;
 
+const normalizedPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+const rawPathname = Astro.url.pathname;
+const hasFileExt = /\.[a-z0-9]+$/i.test(rawPathname);
+const canonicalPath =
+  rawPathname.endsWith('/') || hasFileExt ? rawPathname : `${rawPathname}/`;
 const canonicalUrl = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site).href
+  ? new URL(canonicalPath, Astro.site).href
   : Astro.url.href;
+const ogImageUrl = Astro.site
+  ? new URL('/og-image.png', Astro.site).href
+  : '/og-image.png';
+const ogImageAlt = `${profile.name} — ${profile.headline}`;
 
 const navLinks = [
   { label: 'Overview', href: '/' },
-  { label: 'Systems', href: '/projects' },
-  { label: 'Now', href: '/now' },
-  { label: 'CV', href: '/cv' },
+  { label: 'Systems', href: '/projects/' },
+  { label: 'Now', href: '/now/' },
+  { label: 'CV', href: '/cv/' },
 ];
 
 function isActive(href: string) {
-  if (href === '/') return currentPath === '/';
-  return currentPath.startsWith(href);
+  if (href === '/') return normalizedPath === '/';
+  return normalizedPath.startsWith(href);
 }
 ---
 
@@ -43,7 +52,7 @@ function isActive(href: string) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {currentPath === '/404' && <meta name="robots" content="noindex" />}
+    {normalizedPath.startsWith('/404') && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={profile.name} href="/rss.xml" />
@@ -55,9 +64,15 @@ function isActive(href: string) {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="theme-color" content="#050505" />
   </head>
   <body class="text-ink antialiased selection:bg-ink selection:text-canvas">
@@ -129,8 +144,8 @@ function isActive(href: string) {
           <span>{profile.location}</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <a href="/cv" class="hover:text-ink">Living CV</a>
-          <a href="/now" class="hover:text-ink">Now</a>
+          <a href="/cv/" class="hover:text-ink">Living CV</a>
+          <a href="/now/" class="hover:text-ink">Now</a>
           {
             isExternalUrl(profile.links.nullAuthority) && (
               <a

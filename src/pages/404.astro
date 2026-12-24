@@ -5,7 +5,7 @@ import { getProfile } from '../lib/content';
 const profile = await getProfile();
 ---
 
-<BaseLayout title={`404 — ${profile.name}`} currentPath="/404">
+<BaseLayout title={`404 — ${profile.name}`} currentPath="/404/">
   <section class="py-16">
     <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-3">
       Error 404
@@ -24,7 +24,7 @@ const profile = await getProfile();
         &larr; Overview
       </a>
       <a
-        href="/cv"
+        href="/cv/"
         class="border border-border-strong bg-surface px-4 py-2 font-mono text-xs text-ink hover:bg-surface-hover"
       >
         Living CV &rarr;

@@ -29,13 +29,50 @@ cvBullets:
   - "Benchmarked local Qwen3.8-2B-Q4_K_M inference via llama-server on GTX 1650 (Vulkan1) at 71.5–72.5 tok/s decode and 81.0% warm prompt-cache hit rate, identifying UIA2 cross-process RPC bottlenecks (353–361 ms avg) and 44.6% single-core layered-overlay CPU overhead for targeted refactor."
 architectureLayers:
   - layer: "Input & Voice Layer"
+    diagramLabel: "Input & Voice"
+    diagramLines:
+      - "Whisper / Parakeet TDT"
+      - "Neural TTS · RAM Graph"
     detail: "Local Whisper / Parakeet TDT dictation pipeline, neural TTS with barge-in, and RAM-only UI Navigation Graph tracking visited URLs and controls during live calls."
   - layer: "Perception & Grounding Layer"
+    diagramLabel: "Perception"
+    diagramLines:
+      - "Windows UIA · CDP DOM"
+      - "WinRT OCR · SoM Vision"
     detail: "Multi-tier screen state extraction combining Windows UI Automation, direct Chrome DevTools Protocol (CDP) DOM inspection, WinRT OCR fallback, and Set-of-Mark vision."
   - layer: "Inference & Auth Layer"
+    diagramLabel: "Inference & Auth"
+    diagramLines:
+      - "llama.cpp (GGUF)"
+      - "OAuth 2.0 PKCE (DPAPI)"
     detail: "Offline llama.cpp / llama-server runtime (Vulkan GPU or CPU) with dynamic SystemHardwareInfo model sizing, plus direct ChatGPT OAuth 2.0 PKCE and multi-provider API support."
   - layer: "Execution & Overlay Layer"
+    diagramLabel: "Execution & UI"
+    diagramLines:
+      - "SafetyGuard · Undo"
+      - "WPF Floating Overlays"
     detail: "Native WPF desktop host dispatching actions with SafetyGuard approvals, undo stack, reusable routines, and Skydive-style floating labels, timers, checklists, and live RPS scoreboards."
+media:
+  - src: "/media/nothing/launch-demo.mp4"
+    poster: "/media/nothing/launch-poster.webp"
+    alt: "Nothing v2.0.0 launch film showcasing Computer Use, ChatGPT OAuth PKCE, live overlays, and RAM-only UI navigation graph"
+    caption: "Launch film built from real Nothing UI components — Computer Use, ChatGPT OAuth PKCE, live overlays, and RAM-only voice memory (muted loop, 720p web encode)."
+    kind: "video"
+    aspect: "16/9"
+  - src: "/media/nothing/floating-labels-and-scoreboard.webp"
+    alt: "Nothing floating labels, RAM-only live camera view, Rock-Paper-Scissors scoreboard, checklist, and Focus Sprint timer widgets"
+    caption: "Skydive-style floating overlays, RAM-only live camera view, Rock-Paper-Scissors scoreboard, checklist, and focus timer."
+    kind: "image"
+    aspect: "16/9"
+    width: 1512
+    height: 851
+  - src: "/media/nothing/settings-hub-and-providers.webp"
+    alt: "Nothing Settings hub alongside AI Models and Providers configuration for OpenAI, Anthropic Claude, and Ollama"
+    caption: "Settings hub and multi-provider AI Models configuration (OpenAI, Anthropic, Ollama, local llama.cpp, and MCP endpoints)."
+    kind: "image"
+    aspect: "16/9"
+    width: 1215
+    height: 620
 metrics:
   - "Release v2.0.2 published on GitHub (MIT license, 64-bit Windows 10/11, zero telemetry, RAM-only live perception)."
   - "Baseline local inference audit (2026-12-19, GTX 1650 4 GB Vulkan1, Qwen3.8-2B-Q4_K_M): 71.5–72.5 tok/s decode, 580.9–621.2 ms warm turn total, 81.0% prompt-cache hit rate."

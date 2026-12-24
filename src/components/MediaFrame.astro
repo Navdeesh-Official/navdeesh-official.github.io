@@ -1,0 +1,72 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  kind?: 'image' | 'video';
+  aspect?: '16/10' | '16/9';
+  poster?: string;
+  width?: number;
+  height?: number;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  kind = 'image',
+  aspect = '16/10',
+  poster,
+  width,
+  height,
+} = Astro.props;
+
+const aspectClass = aspect === '16/9' ? 'aspect-video' : 'aspect-[16/10]';
+const mimeType = src.endsWith('.webm') ? 'video/webm' : 'video/mp4';
+---
+
+<figure class="border border-border bg-surface overflow-hidden">
+  <div class:list={['relative w-full bg-canvas', aspectClass]}>
+    {
+      kind === 'video' ? (
+        <video
+          data-ambient-video
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+          poster={poster}
+          aria-label={alt}
+          class="h-full w-full object-contain bg-canvas"
+        >
+          <source src={src} type={mimeType} />
+        </video>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          width={width ?? (aspect === '16/9' ? 1600 : 1600)}
+          height={height ?? (aspect === '16/9' ? 900 : 1000)}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-contain bg-canvas"
+        />
+      )
+    }
+  </div>
+  <figcaption class="border-t border-border bg-surface px-3.5 py-2 font-mono text-[11px] text-ink-muted leading-snug">
+    {caption}
+  </figcaption>
+</figure>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) {
+    document.querySelectorAll<HTMLVideoElement>('video[data-ambient-video]').forEach((video) => {
+      video.removeAttribute('autoplay');
+      video.setAttribute('controls', '');
+      video.pause();
+    });
+  }
+</script>

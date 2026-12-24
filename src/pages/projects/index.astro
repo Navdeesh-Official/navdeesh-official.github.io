@@ -9,18 +9,21 @@ const allDomains = Array.from(new Set(projects.flatMap((p) => p.data.domains)));
 
 <BaseLayout
   title={`Systems & Projects — ${profile.name}`}
-  description="Engineering case studies, local AI subsystems, developer tooling, cybersecurity engineering, and hardware experiments."
-  currentPath="/projects"
+  description="Engineering case studies covering local AI subsystems, developer tooling, systems engineering, and competitive cybersecurity."
+  currentPath="/projects/"
 >
   <header class="pb-10 border-b border-border mb-10">
-    <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-3">
-      Archive / {projects.length} Entries
+    <p
+      class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-3"
+      aria-live="polite"
+    >
+      Archive / <span id="archive-counter" data-total={projects.length}>{projects.length} Entries</span>
     </p>
     <h1 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mb-3">
       Systems &amp; Engineering Case Studies
     </h1>
     <p class="text-sm sm:text-base text-ink-secondary max-w-[64ch] leading-relaxed">
-      Shipped subsystems, local AI tooling, competitive security engineering, and hardware experiments. Each entry documents the problem, architecture, and technical trade-offs.
+      Shipped subsystems, local AI tooling, and competitive security engineering. Each entry documents the problem, architecture, and technical trade-offs.
     </p>
 
     <div
@@ -70,6 +73,9 @@ const allDomains = Array.from(new Set(projects.flatMap((p) => p.data.domains)));
     document.querySelectorAll<HTMLElement>('[data-project-domains]')
   );
 
+  const counter = document.getElementById('archive-counter');
+  const total = Number(counter?.dataset.total || cards.length);
+
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.domainFilter || 'ALL';
@@ -82,11 +88,21 @@ const allDomains = Array.from(new Set(projects.flatMap((p) => p.data.domains)));
           : 'cursor-pointer border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-secondary hover:border-border-strong hover:text-ink';
       });
 
+      let shown = 0;
       cards.forEach((card) => {
         const domains = (card.dataset.projectDomains || '').split('|');
         const visible = target === 'ALL' || domains.includes(target);
         card.classList.toggle('hidden', !visible);
+        if (visible) shown++;
       });
+
+      if (counter) {
+        const noun = total === 1 ? 'Entry' : 'Entries';
+        counter.textContent =
+          target === 'ALL'
+            ? `${total} ${noun}`
+            : `${shown} of ${total} ${noun}`;
+      }
     });
   });
 </script>

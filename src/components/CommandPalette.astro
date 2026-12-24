@@ -15,16 +15,16 @@ interface PaletteItem {
 
 const items: PaletteItem[] = [
   { id: 'nav-home', label: 'Overview', group: 'Navigate', hint: '/', action: 'navigate', value: '/' },
-  { id: 'nav-projects', label: 'All Systems & Projects', group: 'Navigate', hint: '/projects', action: 'navigate', value: '/projects' },
-  { id: 'nav-cv', label: 'Living CV (ATS & Print-Ready)', group: 'Navigate', hint: '/cv', action: 'navigate', value: '/cv' },
-  { id: 'nav-now', label: 'Now & Trajectory', group: 'Navigate', hint: '/now', action: 'navigate', value: '/now' },
+  { id: 'nav-projects', label: 'All Systems & Projects', group: 'Navigate', hint: '/projects/', action: 'navigate', value: '/projects/' },
+  { id: 'nav-cv', label: 'Living CV (ATS & Print-Ready)', group: 'Navigate', hint: '/cv/', action: 'navigate', value: '/cv/' },
+  { id: 'nav-now', label: 'Now & Trajectory', group: 'Navigate', hint: '/now/', action: 'navigate', value: '/now/' },
   ...projects.map((p) => ({
     id: `proj-${p.id}`,
     label: p.data.title,
     group: 'Case Studies',
     hint: p.data.status,
     action: 'navigate' as const,
-    value: `/projects/${p.id}`,
+    value: `/projects/${p.id}/`,
   })),
   {
     id: 'act-print',
@@ -32,7 +32,7 @@ const items: PaletteItem[] = [
     group: 'Actions',
     hint: 'PDF',
     action: 'print-cv',
-    value: '/cv',
+    value: '/cv/',
   },
 ];
 
@@ -238,7 +238,7 @@ if (isExternalUrl(profile.links.nullAuthority)) {
       if (window.location.pathname === '/cv' || window.location.pathname === '/cv/') {
         window.print();
       } else {
-        window.location.href = '/cv?print=1';
+        window.location.href = '/cv/?print=1';
       }
     }
   }

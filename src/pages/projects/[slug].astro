@@ -1,6 +1,8 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+import MediaFrame from '../../components/MediaFrame.astro';
 import { getProfile, getSortedProjects, isExternalUrl, isTodo } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -27,6 +29,7 @@ const {
   domains,
   stack,
   architectureLayers,
+  media,
   metrics,
   links,
 } = project.data;
@@ -35,11 +38,11 @@ const {
 <BaseLayout
   title={`${title} — ${profile.name}`}
   description={project.data.summary}
-  currentPath={`/projects/${project.id}`}
+  currentPath={`/projects/${project.id}/`}
 >
   <nav aria-label="Breadcrumb" class="mb-8">
     <a
-      href="/projects"
+      href="/projects/"
       class="font-mono text-xs text-ink-muted hover:text-ink transition-colors"
     >
       &larr; All Systems
@@ -122,6 +125,7 @@ const {
         >
           Architecture Stack
         </h2>
+        <ArchitectureDiagram title={title} layers={architectureLayers} />
         <div class="divide-y divide-border border border-border bg-surface/60">
           {architectureLayers.map((item, idx) => (
             <div class="grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1.5 sm:gap-4 p-4">
@@ -131,6 +135,34 @@ const {
               </div>
               <p class="text-sm text-ink-secondary leading-relaxed">{item.detail}</p>
             </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Optional Visual Proof / Media Frames (Hidden Until Real Assets Exist) -->
+  {
+    media && media.length > 0 && (
+      <section class="py-8 border-b border-border" aria-labelledby="media-heading">
+        <h2
+          id="media-heading"
+          class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-4"
+        >
+          Media &amp; Captures
+        </h2>
+        <div class="grid gap-5">
+          {media.map((item) => (
+            <MediaFrame
+              src={item.src}
+              alt={item.alt}
+              caption={item.caption}
+              kind={item.kind}
+              aspect={item.aspect}
+              poster={item.poster}
+              width={item.width}
+              height={item.height}
+            />
           ))}
         </div>
       </section>
@@ -169,7 +201,7 @@ const {
       {
         prevProject && (
           <a
-            href={`/projects/${prevProject.id}`}
+            href={`/projects/${prevProject.id}/`}
             class="block border border-border bg-surface/60 p-4 hover:border-border-strong transition-colors"
           >
             <span class="block font-mono text-[11px] text-ink-muted mb-1">&larr; Previous</span>
@@ -182,7 +214,7 @@ const {
       {
         nextProject && (
           <a
-            href={`/projects/${nextProject.id}`}
+            href={`/projects/${nextProject.id}/`}
             class="block border border-border bg-surface/60 p-4 hover:border-border-strong transition-colors"
           >
             <span class="block font-mono text-[11px] text-ink-muted mb-1">Next &rarr;</span>

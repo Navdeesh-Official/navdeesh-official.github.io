@@ -1,9 +1,9 @@
 ---
 title: "JEE Visualizer"
-tagline: "Electron + Python media pipeline turning JEE questions into narrated, beat-synchronized explainer videos"
+tagline: "Electron + Python media pipeline (v0.3.0) turning JEE questions into narrated, beat-synchronized explainer videos"
 summary: "Local-first desktop app (v0.3.0) combining Electron, TypeScript, Manim CE, HyperFrames, SymPy verification, edge-tts, FFmpeg, SQLite FTS5, and a bundled stdio MCP server."
 status: "Active"
-period: "2026 — Present"
+period: "Oct 2026 — Present"
 role: "Creator & Sole Engineer"
 domains:
   - "Local AI"
@@ -30,14 +30,52 @@ cvBullets:
   - "Implemented persistent resumable jobs, SQLite + FTS5 full-text library search, Windows DPAPI API-key encryption, and a bundled stdio MCP server for external coding agents."
 architectureLayers:
   - layer: "Planning & Verification Layer"
+    diagramLabel: "Plan & Verify"
+    diagramLines:
+      - "Text / LaTeX / Image"
+      - "SymPy · Re-solve Check"
     detail: "Solves text/LaTeX/image JEE problems first; SymPy validates numeric answers while an independent re-solve checks reasoning-only steps before storyboarding."
   - layer: "Dual Rendering Engine"
+    diagramLabel: "Dual Render"
+    diagramLines:
+      - "Manim CE (1080p30)"
+      - "HyperFrames HTML → MP4"
     detail: "Detailed mode renders step-by-step Manim CE 1080p30 scenes; Fast mode generates kinetic HyperFrames HTML→MP4 explainers (50–100 s)."
   - layer: "Narration & Sync Pipeline"
+    diagramLabel: "Narration & Sync"
+    diagramLines:
+      - "edge-tts · ffprobe"
+      - "48 kHz · ≤ 40 ms Audit"
     detail: "Synthesizes edge-tts audio per beat, measures with ffprobe, pads to exact 30 fps frame boundaries (1,600 samples/frame at 48 kHz), and audits sync within 40 ms."
   - layer: "Library, Security & MCP"
+    diagramLabel: "Library & MCP"
+    diagramLines:
+      - "SQLite + FTS5 Archive"
+      - "DPAPI · stdio MCP"
     detail: "Local SQLite + FTS5 searchable archive with in-app chaptered player, Windows DPAPI key encryption, zero-key sandboxed code execution, and a stdio MCP server."
+media:
+  - src: "/media/jee-visualizer/fast-mode-demo.mp4"
+    poster: "/media/jee-visualizer/fast-mode-poster.webp"
+    alt: "JEE Visualizer Fast mode HyperFrames explainer animating projectile motion components and kinematic equations"
+    caption: "Fast mode (HyperFrames HTML→MP4) muted excerpt: projectile motion vector breakdown and kinematic equations (720p web encode)."
+    kind: "video"
+    aspect: "16/9"
+  - src: "/media/jee-visualizer/library.webp"
+    alt: "JEE Visualizer desktop library showing searchable Fast mode and Detailed mode MCP explainers"
+    caption: "Desktop library UI showing searchable Fast mode (HyperFrames) and Detailed mode (Manim CE / MCP) explainers."
+    kind: "image"
+    aspect: "16/10"
+    width: 1476
+    height: 871
+  - src: "/media/jee-visualizer/detailed-manim-frame.webp"
+    alt: "JEE Visualizer Detailed mode Manim CE render displaying velocity components and parabolic projectile path"
+    caption: "Detailed mode (Manim CE) frame capture illustrating velocity component vectors and parabolic trajectory."
+    kind: "image"
+    aspect: "16/9"
+    width: 1280
+    height: 720
 metrics:
+  - "Current release: v0.3.0 (local-first Electron desktop application with Python sidecar)."
   - "Frame-aligned audio sync: 1,600 samples per frame at 48 kHz, per-beat audit threshold ≤ 40 ms."
   - "Supports up to 6 image attachments per question, with persistent pause/resume reusing saved storyboards and narration."
   - "Local-first storage with SQLite + FTS5 search and Windows DPAPI-encrypted credentials."
@@ -53,7 +91,7 @@ Static text solutions rarely show *why* a multi-step JEE Physics or Mathematics 
 ## System Architecture
 
 - **Two Rendering Modes:** *Detailed* uses **Manim CE** (1080p30, equations and geometric diagrams, 3–6 minutes), while *Fast* uses **HyperFrames** (HTML → MP4, 50–100 second kinetic explainers).
-- **Verified Planning:** Separate planner and coder model selection over a local router (`http://localhost:20128/v1`). Numeric answers are verified with **SymPy**; invalid storyboards trigger structured repair.
+- **Verified Planning:** Separate planner and coder model selection over a configurable OpenAI-compatible local router endpoint (default: `http://localhost:20128/v1`). Numeric answers are verified with **SymPy**; invalid storyboards trigger structured repair.
 - **Exact Audio-Video Synchronization:** Each beat is narrated with `edge-tts`, measured with `ffprobe`, padded to exact 30 fps frame boundaries (**1,600 samples per frame at 48 kHz**), concatenated and muxed via **FFmpeg** to a single 48 kHz AAC track, and checked against a **40 ms** per-beat drift limit.
 - **Local Library & Player:** SQLite + **FTS5** full-text search across titles, questions, transcripts, chapters, and tags, paired with an in-app player offering chapter markers, playback speed, and beat-driven captions.
 - **Agent Access via MCP:** A bundled stdio **Model Context Protocol (MCP)** server lets coding agents author storyboards and render locally directly into the same library index.

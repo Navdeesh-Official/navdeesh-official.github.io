@@ -36,7 +36,10 @@
       "Chrome DevTools Protocol (CDP)",
       "OAuth 2.0 PKCE",
       "Linux & Automation",
-      "Web Exploitation, OSINT, Forensics & Reverse Engineering"
+      "Web Exploitation",
+      "OSINT",
+      "Forensics",
+      "Reverse Engineering"
     ],
     "order": 3
   }

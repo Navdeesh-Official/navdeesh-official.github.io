@@ -1,0 +1,251 @@
+---
+interface Layer {
+  layer: string;
+  detail: string;
+  diagramLabel?: string;
+  diagramLines?: string[];
+}
+
+interface Props {
+  title: string;
+  layers: Layer[];
+}
+
+const { title, layers } = Astro.props;
+const count = layers.length;
+
+function shortLabel(layer: Layer): string {
+  if (layer.diagramLabel) return layer.diagramLabel;
+  return layer.layer.replace(/\s+Layer$/, '');
+}
+
+function shortLines(layer: Layer): string[] {
+  if (layer.diagramLines && layer.diagramLines.length > 0) {
+    return layer.diagramLines.slice(0, 2);
+  }
+  const compact = layer.detail.split(';')[0].split(',')[0].trim();
+  return [compact.length > 26 ? `${compact.slice(0, 25)}…` : compact];
+}
+
+// Desktop horizontal schematic geometry (viewBox 0 0 840 132)
+const vbWidth = 840;
+const boxHeight = 104;
+const boxY = 14;
+const gap = count >= 4 ? 24 : 36;
+const boxWidth = (vbWidth - gap * (count - 1)) / count;
+const desktopMarkerId = `arch-arrow-d-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const mobileMarkerId = `arch-arrow-m-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+// Mobile vertical schematic geometry (viewBox 0 0 360 H)
+const mWidth = 360;
+const mBoxHeight = 84;
+const mGap = 24;
+const mHeight = count * mBoxHeight + (count - 1) * mGap + 8;
+
+const ariaSummary = layers
+  .map((l, i) => `${i + 1}. ${shortLabel(l)} (${shortLines(l).join(', ')})`)
+  .join(' → ');
+---
+
+<figure class="mb-5 border border-border bg-canvas p-4 sm:p-5">
+  <div class="flex items-center justify-between gap-2 mb-3">
+    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+      Flow Schematic
+    </span>
+    <span class="font-mono text-[10px] text-ink-muted tabular-nums">
+      {count} {count === 1 ? 'stage' : 'stages'}
+    </span>
+  </div>
+
+  <!-- Desktop / Tablet Horizontal SVG -->
+  <svg
+    viewBox={`0 0 ${vbWidth} 132`}
+    class="hidden sm:block w-full h-auto"
+    role="img"
+    aria-label={`${title} architecture diagram: ${ariaSummary}`}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <marker
+        id={desktopMarkerId}
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto"
+      >
+        <path d="M0,1 L7,4 L0,7" fill="none" stroke="#52525b" stroke-width="1.2" />
+      </marker>
+    </defs>
+
+    <!-- Subtle top/bottom blueprint rails -->
+    <line x1="0" y1="2" x2={vbWidth} y2="2" stroke="#18181b" stroke-width="1" stroke-dasharray="3 3" />
+    <line x1="0" y1="130" x2={vbWidth} y2="130" stroke="#18181b" stroke-width="1" stroke-dasharray="3 3" />
+
+    {
+      layers.map((layer, idx) => {
+        const x = idx * (boxWidth + gap);
+        const label = shortLabel(layer);
+        const lines = shortLines(layer);
+        const num = String(idx + 1).padStart(2, '0');
+        const nextX = x + boxWidth + gap;
+        const midY = boxY + boxHeight / 2;
+        return (
+          <g>
+            <rect
+              x={x + 0.5}
+              y={boxY}
+              width={boxWidth - 1}
+              height={boxHeight}
+              fill="#0b0b0d"
+              stroke="#27272a"
+              stroke-width="1"
+            />
+            <rect x={x + 0.5} y={boxY} width={boxWidth - 1} height="24" fill="#18181b" />
+            <line
+              x1={x + 0.5}
+              y1={boxY + 24}
+              x2={x + boxWidth - 0.5}
+              y2={boxY + 24}
+              stroke="#27272a"
+              stroke-width="1"
+            />
+            <text
+              x={x + 12}
+              y={boxY + 15.5}
+              fill="#a1a1aa"
+              font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+              font-size="9.5"
+              letter-spacing="0.08em"
+            >
+              {num}
+            </text>
+            <text
+              x={x + 12}
+              y={boxY + 46}
+              fill="#f4f4f5"
+              font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif"
+              font-size="12.5"
+              font-weight="600"
+            >
+              {label}
+            </text>
+            {lines.map((line, lineIdx) => (
+              <text
+                x={x + 12}
+                y={boxY + 69 + lineIdx * 17}
+                fill="#a1a1aa"
+                font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+                font-size="9.5"
+              >
+                {line}
+              </text>
+            ))}
+            {idx < count - 1 && (
+              <line
+                x1={x + boxWidth + 2}
+                y1={midY}
+                x2={nextX - 3}
+                y2={midY}
+                stroke="#52525b"
+                stroke-width="1"
+                marker-end={`url(#${desktopMarkerId})`}
+              />
+            )}
+          </g>
+        );
+      })
+    }
+  </svg>
+
+  <!-- Mobile Vertical SVG -->
+  <svg
+    viewBox={`0 0 ${mWidth} ${mHeight}`}
+    class="block sm:hidden w-full h-auto"
+    role="img"
+    aria-label={`${title} architecture diagram: ${ariaSummary}`}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <marker
+        id={mobileMarkerId}
+        viewBox="0 0 8 8"
+        refX="4"
+        refY="7"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto"
+      >
+        <path d="M1,0 L4,7 L7,0" fill="none" stroke="#52525b" stroke-width="1.2" />
+      </marker>
+    </defs>
+
+    {
+      layers.map((layer, idx) => {
+        const y = 4 + idx * (mBoxHeight + mGap);
+        const label = shortLabel(layer);
+        const lines = shortLines(layer);
+        const num = String(idx + 1).padStart(2, '0');
+        const midX = mWidth / 2;
+        return (
+          <g>
+            <rect
+              x="0.5"
+              y={y}
+              width={mWidth - 1}
+              height={mBoxHeight}
+              fill="#0b0b0d"
+              stroke="#27272a"
+              stroke-width="1"
+            />
+            <rect x="0.5" y={y} width="40" height={mBoxHeight} fill="#18181b" />
+            <line x1="40.5" y1={y} x2="40.5" y2={y + mBoxHeight} stroke="#27272a" stroke-width="1" />
+            <text
+              x="20.5"
+              y={y + mBoxHeight / 2 + 4}
+              text-anchor="middle"
+              fill="#a1a1aa"
+              font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+              font-size="11"
+            >
+              {num}
+            </text>
+            <text
+              x="54"
+              y={y + 27}
+              fill="#f4f4f5"
+              font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif"
+              font-size="13.5"
+              font-weight="600"
+            >
+              {label}
+            </text>
+            {lines.map((line, lineIdx) => (
+              <text
+                x="54"
+                y={y + 49 + lineIdx * 17}
+                fill="#a1a1aa"
+                font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+                font-size="10.5"
+              >
+                {line}
+              </text>
+            ))}
+            {idx < count - 1 && (
+              <line
+                x1={midX}
+                y1={y + mBoxHeight + 2}
+                x2={midX}
+                y2={y + mBoxHeight + mGap - 3}
+                stroke="#52525b"
+                stroke-width="1"
+                marker-end={`url(#${mobileMarkerId})`}
+              />
+            )}
+          </g>
+        );
+      })
+    }
+  </svg>
+</figure>
