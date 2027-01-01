@@ -1,7 +1,7 @@
 ---
 title: "Nothing"
-tagline: "Open-source Windows AI desktop agent with Computer Use, Live Voice memory, and local llama.cpp inference"
-summary: "Native C# / .NET 10 WPF desktop agent (v2.0.2, MIT) combining Windows UI Automation, Chrome DevTools Protocol, WinRT OCR, local Whisper dictation, llama.cpp inference, Skydive-style floating overlays, and direct ChatGPT OAuth PKCE sign-in."
+tagline: "Open-source Windows 10/11 desktop AI assistant with local llama.cpp models, Computer Use, live voice, document Q&A, image generation, and an MCP server"
+summary: "Native C# / .NET 10 WPF desktop AI suite (v2.6.0, MIT) combining local llama.cpp GGUF inference with a Hugging Face model library, 4-tier Computer Use, ChatGPT OAuth PKCE, editable Office creation, bundled offline Whisper voice, stable-diffusion.cpp, sensitive-window blackout, and a loopback MCP server."
 status: "Shipped"
 period: "Dec 2026 — Present"
 role: "Creator & Maintainer"
@@ -13,105 +13,138 @@ stack:
   - "C#"
   - ".NET 10"
   - "WPF"
+  - "llama.cpp"
   - "COM UIA3"
   - "Chrome DevTools Protocol"
   - "WinRT OCR"
-  - "llama.cpp"
-  - "Whisper"
+  - "Whisper / Parakeet TDT"
+  - "stable-diffusion.cpp"
   - "OAuth 2.0 PKCE"
+  - "MCP (127.0.0.1)"
 featured: true
 order: 1
 showOnCv: true
 cvOrder: 1
 cvBullets:
-  - "Released Nothing v2.0.2 (MIT), an open-source 64-bit Windows 10/11 AI desktop agent built in C# / .NET 10 WPF with Computer Use, floating overlays, real-time camera games, and direct ChatGPT OAuth 2.0 PKCE sign-in (Windows DPAPI encrypted)."
-  - "Architected multi-tier desktop perception combining Windows UI Automation, direct Chrome DevTools Protocol (CDP), WinRT OCR fallback, and Set-of-Mark vision with RAM-only live perception and double-tap Esc hardware interrupt."
-  - "Benchmarked local Qwen3.8-2B-Q4_K_M inference via llama-server on GTX 1650 (Vulkan1) at 71.5–72.5 tok/s decode and 81.0% warm prompt-cache hit rate, identifying UIA2 cross-process RPC bottlenecks (353–361 ms avg) and 44.6% single-core layered-overlay CPU overhead for targeted refactor."
+  - "Shipped Nothing v2.6.0 (MIT), a native C# / .NET 10 WPF desktop AI suite for 64-bit Windows 10/11 with a single-click SHA-256 auto-updating installer (NothingSetup.exe), Hugging Face GGUF Model Library, light/dark modes, 6 accent themes, inline overlay replies, and zero telemetry."
+  - "Engineered 4-tier Computer Use grounding (UIA3 MTA, Chromium CDP, WinRT OCR, Set-of-Mark) with pixel-level sensitive-window blackout (BGRA 0,0,0,255), <untrusted_data> prompt-injection containment, Drive/Dry Run/Tutor postures, Smart/Asking/Turbo security tiers, and double-tap Esc interrupt."
+  - "Added bundled offline Whisper STT with phonetic screen-context correction, RAM-only Live Call UI Navigation Graph, 250-page document Q&A, editable .pptx/.docx generation (8 themes), Vulkan stable-diffusion.cpp, and loopback /v1 + /mcp + opt-in /mcp/computer-use servers (143/143 Server 2022 regression checks passing)."
 architectureLayers:
-  - layer: "Input & Voice Layer"
-    diagramLabel: "Input & Voice"
+  - layer: "Desktop Shell & Overlays"
+    diagramLabel: "Shell & UI"
     diagramLines:
-      - "Whisper / Parakeet TDT"
-      - "Neural TTS · RAM Graph"
-    detail: "Local Whisper / Parakeet TDT dictation pipeline, neural TTS with barge-in, and RAM-only UI Navigation Graph tracking visited URLs and controls during live calls."
-  - layer: "Perception & Grounding Layer"
-    diagramLabel: "Perception"
+      - "WPF Chat · Overlay Replies"
+      - "6 Accents · Light/Dark"
+    detail: "Unified C# / .NET 10 WPF shell with streaming Markdown/AvalonEdit chat, interactive chart/table widgets, inline compact-overlay replies, dark/light modes with 6 accent afterlight themes, custom shortcut editor, and Skydive-style floating widgets, timers, and scoreboards."
+  - layer: "Perception & Safety Layer"
+    diagramLabel: "Perception & Guard"
     diagramLines:
-      - "Windows UIA · CDP DOM"
-      - "WinRT OCR · SoM Vision"
-    detail: "Multi-tier screen state extraction combining Windows UI Automation, direct Chrome DevTools Protocol (CDP) DOM inspection, WinRT OCR fallback, and Set-of-Mark vision."
-  - layer: "Inference & Auth Layer"
-    diagramLabel: "Inference & Auth"
+      - "UIA3 · CDP · OCR · SoM"
+      - "Blackout · <untrusted_data>"
+    detail: "Dedicated MTA UIA3 snapshots, Chromium CDP DOM bridge, WinRT OCR fallback, Set-of-Mark vision, and zero-VLM chess/ZXing.Net QR tracking — protected by pixel-level sensitive-window blackout (BGRA 0,0,0,255), WDA_EXCLUDEFROMCAPTURE, and <untrusted_data> prompt-injection containment."
+  - layer: "Inference, Voice & Media"
+    diagramLabel: "Models & Media"
     diagramLines:
-      - "llama.cpp (GGUF)"
-      - "OAuth 2.0 PKCE (DPAPI)"
-    detail: "Offline llama.cpp / llama-server runtime (Vulkan GPU or CPU) with dynamic SystemHardwareInfo model sizing, plus direct ChatGPT OAuth 2.0 PKCE and multi-provider API support."
-  - layer: "Execution & Overlay Layer"
-    diagramLabel: "Execution & UI"
+      - "llama.cpp · Model Library"
+      - "Whisper · SD Vulkan · Office"
+    detail: "Offline llama-server (Vulkan GPU or CPU) with dynamic SystemHardwareInfo sizing and a resumable Hugging Face Model Library, bundled Whisper STT with ScreenVocabularyCorrector, RAM-only Live Call UI Navigation Graph, Direct ChatGPT OAuth 2.0 PKCE (DPAPI), multi-key provider failover, Vulkan stable-diffusion.cpp, and 250-page Office/PDF tooling."
+  - layer: "Execution & Loopback MCP"
+    diagramLabel: "Execution & MCP"
     diagramLines:
-      - "SafetyGuard · Undo"
-      - "WPF Floating Overlays"
-    detail: "Native WPF desktop host dispatching actions with SafetyGuard approvals, undo stack, reusable routines, and Skydive-style floating labels, timers, checklists, and live RPS scoreboards."
+      - "SafetyGuard · Undo Stack"
+      - "/v1 · /mcp · /mcp/cu"
+    detail: "Drive / Dry Run / Tutor execution postures, Smart / Asking / Turbo security tiers, reusable {{variable}} routines, double-tap Esc override, --doctor health diagnostics, and a loopback-only 127.0.0.1:17870 OpenAI-compatible API, Image MCP, and human-gated Computer Use MCP."
 media:
   - src: "/media/nothing/launch-demo.mp4"
     poster: "/media/nothing/launch-poster.webp"
-    alt: "Nothing v2.0.0 launch film showcasing Computer Use, ChatGPT OAuth PKCE, live overlays, and RAM-only UI navigation graph"
-    caption: "Launch film built from real Nothing UI components — Computer Use, ChatGPT OAuth PKCE, live overlays, and RAM-only voice memory (muted loop, 720p web encode)."
+    alt: "60-second Nothing product film showcasing the overlay, local Qwen chat, spreadsheets and documents, Alt+Space Computer Use, real 1x guest pass form routine, Live Call listening mode, and dark/light accent themes"
+    caption: "60-second product film (muted 720p web loop) — redrawn UI close-ups plus a real 1× Computer Use form recording. Watch 1080p with sound via the product site link above."
     kind: "video"
     aspect: "16/9"
-  - src: "/media/nothing/floating-labels-and-scoreboard.webp"
-    alt: "Nothing floating labels, RAM-only live camera view, Rock-Paper-Scissors scoreboard, checklist, and Focus Sprint timer widgets"
-    caption: "Skydive-style floating overlays, RAM-only live camera view, Rock-Paper-Scissors scoreboard, checklist, and focus timer."
+  - src: "/media/nothing/live-form-demo.mp4"
+    poster: "/media/nothing/live-form-poster.webp"
+    alt: "Unedited 1x Computer Use recording showing Nothing completing a 13-step saved routine to fill and submit a six-field Guest Credentials form"
+    caption: "Real 1× recording (unedited, saved routine replay, no model planning): 13-step Computer Use routine filling a six-field guest pass form on Windows Server 2022 VM (Xeon Platinum 8559C, CPU-only)."
+    kind: "video"
+    aspect: "16/10"
+  - src: "/media/nothing/live-focus-demo.mp4"
+    poster: "/media/nothing/live-focus-poster.webp"
+    alt: "Unedited 1x recording showing Nothing launching a 5-minute rehearsal timer and floating checklist widget over the desktop"
+    caption: "Real 1× recording (unedited, saved routine replay): launching a floating rehearsal timer and persistent checklist overlay alongside the Computer Use HUD."
+    kind: "video"
+    aspect: "16/10"
+  - src: "/media/nothing/desktop-chat.webp"
+    alt: "Nothing redesigned Full Chat window running Qwen 2.5 1.5B locally on CPU with conversation history sidebar and tool toggles"
+    caption: "Full Desktop Chat (dark, White accent) running Qwen 2.5 · 1.5B locally on CPU with streaming Markdown, tool switches, and resizable window chrome."
     kind: "image"
-    aspect: "16/9"
-    width: 1512
-    height: 851
-  - src: "/media/nothing/settings-hub-and-providers.webp"
-    alt: "Nothing Settings hub alongside AI Models and Providers configuration for OpenAI, Anthropic Claude, and Ollama"
-    caption: "Settings hub and multi-provider AI Models configuration (OpenAI, Anthropic, Ollama, local llama.cpp, and MCP endpoints)."
+    aspect: "16/10"
+    width: 1600
+    height: 1081
+  - src: "/media/nothing/settings-dark-and-light.webp"
+    alt: "Nothing Settings hub side by side in Dark mode and Light mode showing Appearance, Providers, Computer Use, Memory, Image generation, Local API & MCP, Keyboard shortcuts, and Software updates"
+    caption: "Settings hub in Dark and Light modes (captured on the v2.4.0 UI refresh) — Appearance, Providers, Computer Use, Memory, Image generation, Local API & MCP, Shortcuts, and SHA-256 auto-updates."
     kind: "image"
-    aspect: "16/9"
-    width: 1215
-    height: 620
+    aspect: "16/10"
+    width: 1600
+    height: 1000
+  - src: "/media/nothing/computer-use-and-shortcuts.webp"
+    alt: "Nothing Computer Use configuration panel next to the customizable Keyboard Shortcuts editor"
+    caption: "Computer Use engine/voice/safety settings alongside the per-scope customizable Keyboard Shortcuts editor (click to record, right-click to reset)."
+    kind: "image"
+    aspect: "16/10"
+    width: 1600
+    height: 1000
+  - src: "/media/nothing/accent-themes.webp"
+    alt: "Grid of twelve Nothing home screen views showing White, Iris, Ocean, Mint, Amber, and Rose accent themes across both Dark and Light modes"
+    caption: "All six accent colors (White, Iris, Ocean, Mint, Amber, Rose) across Dark and Light modes — afterlight artwork dynamically recolors with the chosen accent."
+    kind: "image"
+    aspect: "16/10"
+    width: 1560
+    height: 1404
 metrics:
-  - "Release v2.0.2 published on GitHub (MIT license, 64-bit Windows 10/11, zero telemetry, RAM-only live perception)."
-  - "Baseline local inference audit (2026-12-19, GTX 1650 4 GB Vulkan1, Qwen3.8-2B-Q4_K_M): 71.5–72.5 tok/s decode, 580.9–621.2 ms warm turn total, 81.0% prompt-cache hit rate."
-  - "Baseline UIA2 snapshot audit: Chrome 353.3 ms avg, File Explorer 361.0 ms avg, Notepad 131.9 ms avg; PrintWindow + WinRT OCR: Chrome 154.4 ms, File Explorer 90.4 ms, Notepad 36.5 ms."
-  - "Baseline SendUnicodeText (40 chars): 603.1 ms (~15.1 ms/char); fullscreen WS_EX_LAYERED aura overlay: 44.6% of 1 CPU core at ~145 fps."
+  - "Latest release: v2.6.0 (2026-12-26, MIT) — NothingSetup.exe (68.0 MiB), full portable ZIP (202 MiB w/ llama.cpp), slim ZIP (152 MiB); 11 releases, 89 commits, 113 total release downloads as of 2027-01-01."
+  - "Windows Server 2022 Release regression suite (AUTONOMOUS_STATE.md, v2.1.1 baseline): 143/143 checks passed (WPF, Edge CDP, live OCR, DXGI WDA_EXCLUDEFROMCAPTURE readback), 500-iter UIA endurance p95 49.77 ms, manual stop dispatch p95 2.481 ms."
+  - "Pre-refactor GTX 1650 (4 GB VRAM, Vulkan1, Qwen3.8-2B-Q4_K_M, 2026-12-19) baseline: 71.5–72.5 tok/s decode, 580.9–621.2 ms warm turn, 81.0% prompt-cache hit rate; motivated the v2.1.0–v2.6.0 UIA3 MTA, prompt-cache, and overlay refactors."
+  - "Privacy & security: pixel-level sensitive-window blackout (BGRA 0,0,0,255), <untrusted_data> delimiters, Windows DPAPI secret storage, loopback-only 127.0.0.1:17870 API/MCP, zero telemetry."
 links:
+  - label: "Product Website"
+    url: "https://navdeesh-official.github.io/Nothing/"
+  - label: "Watch 1080p Film"
+    url: "https://navdeesh-official.github.io/Nothing/?play=launch#demos"
   - label: "GitHub Repository"
     url: "https://github.com/Navdeesh-Official/Nothing"
-  - label: "Latest Release (v2.0.2)"
+  - label: "Latest Release (v2.6.0)"
     url: "https://github.com/Navdeesh-Official/Nothing/releases/latest"
 ---
 
 ## Problem
 
-Most desktop computer-use agents stream continuous full-screen screenshots to cloud multimodal APIs. That introduces high per-action latency, recurring API cost, and unnecessary privacy exposure on personal Windows machines.
+Most desktop computer-use agents stream continuous full-screen screenshots to cloud multimodal APIs, bringing high per-action latency, recurring cost, and unnecessary privacy exposure on personal Windows machines. Meanwhile, chat, document Q&A, voice, image generation, and local MCP integrations usually live in disconnected tools.
 
-**Nothing** takes a local-first approach: inspect the OS through native accessibility and browser protocols first, support both offline `llama.cpp` GGUF models and direct user-owned ChatGPT OAuth 2.0 PKCE login, keep live perception strictly in RAM, and expose zero telemetry.
+**Nothing** consolidates the full desktop AI workflow into one native Windows app that inspects the OS through accessibility and browser protocols first, runs offline `llama.cpp` GGUF models or direct ChatGPT OAuth 2.0 PKCE login, masks sensitive windows at the pixel level, keeps live perception strictly in RAM, and sends zero telemetry.
 
 ## System Architecture
 
-Nothing ships as a unified **C# / .NET 10 WPF** desktop application covering:
+Nothing ships as a unified **C# / .NET 10 WPF** desktop application (`net10.0-windows10.0.19041.0`) paired with a lightweight native Win32 launcher (`Nothing.exe`):
 
-1. **Computer Use Automation:** Multi-tier grounding across Windows UI Automation, Chrome DevTools Protocol (CDP), WinRT OCR fallback, and Set-of-Mark vision — guarded by `SafetyGuard` approvals, scoped permissions, an undo stack, reusable routines with `{{variables}}`, and a double-tap `Esc` hardware interrupt.
-2. **Inference & Direct OAuth:** Hardware-adaptive offline `llama.cpp` (`llama-server`) sizing via `SystemHardwareInfo` (GPU VRAM, RAM, CPU threads) alongside direct ChatGPT subscription login using OAuth 2.0 PKCE (`S256`) with tokens encrypted via Windows DPAPI, plus OpenAI, Anthropic, Gemini, OpenRouter, Groq, DeepSeek, Ollama, and LM Studio providers.
-3. **Skydive Overlays & Permanent Widgets:** Centered floating labels, remembered anchor positions, pinned sticky notes, counters, dual-player live Rock-Paper-Scissors scoreboards, timers, clocks, and interactive checklists.
-4. **Live Voice Working Memory:** Whisper / Parakeet TDT speech-to-text, neural TTS with natural barge-in, and a RAM-only UI Navigation Graph that remembers both AI clicks and user clicks during a session.
+1. **Desktop Shell, Inline Overlay & Themes (`v2.4.0`–`v2.6.0`):** Streaming Markdown and AvalonEdit code chat, collapsible thinking, and inline `nothing-ui` widgets (charts, sortable tables, metrics, timelines, persistent checklists). In `v2.6.0`, compact overlay replies stay inside the overlay (growing to fit then scrolling) while Full Chat behaves as a standard resizable taskbar window opening fresh with preserved history. Supports dark/light modes, 6 accent colors with matching afterlight artwork, and a per-scope shortcut editor.
+2. **Model Library & Multi-Provider Inference (`v2.5.0`):** Built-in Hugging Face GGUF **Model Library** with hardware-fit recommendations, resumable SHA-checked downloads, paired vision `mmproj` files, >10 local model slots, and downloadable speech/image engines. Runs offline `llama-server` (Vulkan GPU or CPU) via `SystemHardwareInfo` (`Smart` `Qwen3.5-4B` layer-split / `Fast` `Qwen3.8-4B` + `Vocaela-500M` profiles), direct **ChatGPT OAuth 2.0 PKCE** (`S256`, DPAPI-encrypted, optional `~/.codex/auth.json` import), plus OpenAI, Claude, Gemini, OpenRouter, Groq, DeepSeek, Mistral, xAI, Ollama, and LM Studio with multi-key `429` cooldown failover.
+3. **Computer Use, Grounding & Safety (`v2.1.0`–`v2.5.0`):** 4-tier grounding across dedicated MTA **UIA3**, **Chromium CDP**, **WinRT OCR**, and **Set-of-Mark** vision, plus zero-VLM pixel-polarity chess tracking (`ChessBoardVision`) and `ZXing.Net` QR/barcode decoding without Python. Guarded by **Smart / Asking / Turbo** security tiers, **Drive / Dry Run / Tutor (Guide only)** execution postures, background CDP, reusable `{{variable}}` routines, English & Hinglish instant commands, an undo stack, and double-tap `Esc` interrupt.
+4. **Live Voice, Working Memory & Overlays:** Bundled offline **Whisper** speech engine with English model (Parakeet TDT and multilingual models downloadable via Model Library), `ScreenVocabularyCorrector` phonetic alignment from non-sensitive active-window text, neural TTS with adaptive echo gating and barge-in, optional Gemini Live / OpenAI Realtime WebSocket adapter, and a strictly RAM-only `LiveCallWorkingMemory` UI Navigation Graph with secret masking. Includes Skydive-style floating labels, pinned notes, counters, timers, checklists, and live Rock-Paper-Scissors refereeing.
+5. **250-Page Document Q&A, Office & Local Image Gen:** Reads PDF, DOCX, DOC, ODT, RTF, PPTX, PPT, PPSX, and ODP files up to **250 pages/slides (100 MB)** alongside text/data files and screenshots. Generates editable `.pptx` decks, `.docx` reports (8 built-in themes with embedded Excel chart workbooks), and standalone HTML, plus web search (DuckDuckGo / Bing RSS) and approval-gated PowerShell. Local **`stable-diffusion.cpp`** (Vulkan) ships with `DreamShaper 8 LCM` 4-step Fast/Detail presets, LoRA styles, image-to-image, and mask inpainting.
+6. **Loopback API, MCP & Installer:** Serves `http://127.0.0.1:17870` with separate DPAPI bearer keys across OpenAI-compatible `/v1`, Image MCP (`/mcp`), and opt-in human-gated **Computer Use MCP** (`/mcp/computer-use`, snippets for Claude Code, Codex, Cursor, Gemini CLI, `opencode`, and Hermes). Distributed via `NothingSetup.exe` (no admin prompt, SHA-256 verified, GitHub API rate-limit fallback added in `v2.4.1`) with live in-app updates that preserve `Data/` and `Models/`.
 
-## Measured Performance Audit (2026-12-19)
+## Verification & Performance Evolution
 
-Before refactoring the grounding and overlay pipelines, a standalone PerMonitorV2-DPI-aware baseline benchmark was executed on **NVIDIA GeForce GTX 1650 (4096 MiB VRAM, Vulkan1)** at **1920×1080 (125% DPI)** running `Qwen3.8-2B-Q4_K_M.gguf`:
+- **Windows Server 2022 Release Regression Suite (`AUTONOMOUS_STATE.md`, v2.1.1):** Passed **143/143** checks covering live WPF, Edge CDP, live OCR, `WDA_EXCLUDEFROMCAPTURE` layered-overlay affinity readback, sensitive-field masking across UIA/Edge/Live Call history, **500-iteration UIA endurance** (p95 **49.77 ms** end-to-end snapshot, GDI flat at 66–68, handles declining), and **500 rapid manual-stop restarts** (p95 **2.481 ms** dispatch, stalled HTTP stream cancel **3.195 ms**).
+- **Pre-Refactor GTX 1650 Baseline Audit (2026-12-19, 4 GB VRAM, Vulkan1, `Qwen3.8-2B-Q4_K_M`):** Cold turn **1,987.9 ms**; warm turns **580.9–621.2 ms** at **71.5–72.5 tok/s** decode (**81.0%** prompt-cache hit rate). Legacy UIA2 traversal averaged **353.3 ms** (Chrome) and **361.0 ms** (File Explorer), `PrintWindow` + WinRT OCR took **154.4 ms** (Chrome), `SendUnicodeText` took **603.1 ms** (40 chars), and the old layered aura consumed **44.6%** of one core — directly motivating the cached UIA3 MTA, DXGI crop signature, `id_slot` prompt caching, and overlay redesigns landed across `v2.1.0`–`v2.6.0`.
+- **Health Diagnostics:** `Nothing.exe --doctor` audits OS/DPI, DXGI/BitBlt latency, blackout masking, UIA3, Chrome/Edge CDP, OCR packs, mic/STT, TTS voices, `llama-server`/Vulkan, ChatGPT OAuth state, and port `17870`.
 
-- **Legacy UIA2 Traversal:** Chrome averaged **353.3 ms** (~1,842 cross-process COM RPCs), File Explorer **361.0 ms** (~1,906 RPCs), Notepad **131.9 ms** (~744 RPCs), and uninitialized Electron/Obsidian returned only 1 node (23.4 ms).
-- **PrintWindow + WinRT OCR:** Chrome **154.4 ms** (31.9 ms capture + 122.5 ms OCR), File Explorer **90.4 ms**, Obsidian **87.0 ms**, Notepad **36.5 ms**.
-- **Local `llama-server` (`Qwen3.8-2B-Q4_K_M`):** Cold turn **1,987.9 ms** (1,218 prompt tokens); warm turns **580.9–621.2 ms** at **71.5–72.5 tok/s** decode with **81.0%** prompt-cache hit rate (`--cache-ram 0 --no-slots` limited reuse).
-- **Input & Overlay Overhead:** `SendUnicodeText` took **603.1 ms** for 40 characters (~15.1 ms/char due to `Thread.Sleep(4)` timer quantization), and the fullscreen `WS_EX_LAYERED` aura overlay consumed **44.6%** of one CPU core at ~145 fps.
+## Release History Highlights (`v2.0.0` → `v2.6.0`)
 
-These exact measurements drove the roadmap toward cached UIA3 MTA traversal, `WDA_EXCLUDEFROMCAPTURE` frame exclusion, tighter action schemas, `id_slot` prompt caching, and lightweight overlay composition.
-
-## Outcomes & Attribution
-
-- Open-source release **v2.0.2** published under the MIT license at `github.com/Navdeesh-Official/Nothing` with a 30-second 1080p launch film built from real UI components, GitHub issue/PR templates, and full documentation.
-- As transparently documented in the repository README, the implementation was built end to end with **Gemini Helium in Antigravity (Extra High effort)**, with manual real-world testing and verification driving every subsequent fix and UX release.
+- **`v2.6.0` (Dec 26, 2026):** Inline overlay replies that grow and scroll, regular resizable Full Chat taskbar window, completion/background notices, formatted updater release notes, and monitor-aware overlay sizing.
+- **`v2.5.0` (Dec 26, 2026):** Resumable Hugging Face GGUF Model Library, bundled offline Whisper speech engine + English model, Python-free QR/barcode & Windows webcam fallback, >10 local models, and slim-edition engine downloads.
+- **`v2.4.0`–`v2.4.1` (Dec 26, 2026):** Redesigned app shell, Dark/Light mode, 6 accent colors with dynamic afterlight artwork, custom per-scope shortcuts, interactive product site & 60s film, and GitHub API rate-limit download fallback.
+- **`v2.3.0` (Dec 25, 2026):** `Smart` / `Fast` local profiles, 3-tier `Smart` / `Asking` / `Turbo` security, `ScreenVocabularyCorrector` phonetic STT alignment, zero-VLM chess tracking, and `IsComputerUseOnly` chat filtering.
+- **`v2.2.0` (Dec 25, 2026):** Pixel-level sensitive-window blackout, `<untrusted_data>` prompt-injection containment, `Drive` / `Dry Run` / `Tutor` postures, opt-in `/mcp/computer-use`, multi-key failover, `--doctor`, and bilingual/Hinglish instant commands.
+- **`v2.0.0`–`v2.1.1` (Dec 23–25, 2026):** Open-source MIT release with ChatGPT OAuth PKCE, Skydive widgets, RAM-only UI Navigation Graph, layered-overlay capture exclusion, sensitive-field masking, and portable release automation.

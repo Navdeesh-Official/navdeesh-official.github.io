@@ -1,10 +1,10 @@
 ---
-updated: "2026-12"
+updated: "2027-01"
 headline: "Current Focus & Trajectory"
 focusAreas:
   - label: "Nothing (Desktop AI Agent)"
-    summary: "Maintaining v2.0.2 (MIT) and refactoring grounding, prompt caching, and overlay composition from GTX 1650 baselines."
-    detail: "Maintaining Nothing v2.0.2 (MIT, C# / .NET 10 WPF) and refactoring the grounding, prompt-caching, and overlay pipelines based on measured GTX 1650 baseline benchmarks."
+    summary: "Released v2.6.0 (MIT) with inline overlay replies, a Hugging Face GGUF Model Library, bundled Whisper STT, 6 accent themes, and 4-tier Computer Use."
+    detail: "Maintaining Nothing v2.6.0 (MIT, C# / .NET 10 WPF) — featuring NothingSetup.exe SHA-256 auto-updates, a resumable Hugging Face Model Library, bundled offline Whisper STT, pixel-level sensitive-window blackout, and loopback MCP servers."
   - label: "JEE Visualizer"
     summary: "Iterating on v0.3.0 — Electron + Python pipeline for SymPy-verified, beat-synced Manim CE and HyperFrames videos."
     detail: "Iterating on v0.3.0 — an Electron + Python media pipeline generating SymPy-verified, beat-synchronized Manim CE and HyperFrames explainer videos with an MCP server."
@@ -18,10 +18,14 @@ focusAreas:
 
 ## Log
 
+### 2027-01
+
+- **Portfolio & Nothing sync:** Updated the portfolio case study, product film, real 1× Computer Use recordings, and UI captures to match **Nothing v2.6.0** (`origin/main` at `5df511d`, product site live at [navdeesh-official.github.io/Nothing](https://navdeesh-official.github.io/Nothing/)).
+
 ### 2026-12
 
-- **Nothing v2.0.2:** Published open-source release under the MIT license (64-bit Windows 10/11) and ran the `2026-12-19` GTX 1650 baseline audit covering `llama-server` (`Qwen3.8-2B-Q4_K_M`), UIA2 traversal RPC latency, PrintWindow + WinRT OCR, `SendUnicodeText`, and `WS_EX_LAYERED` overlay CPU overhead.
+- **Nothing v2.0.0 → v2.6.0:** Shipped eleven MIT releases across late December — adding pixel-level sensitive-window blackout, `<untrusted_data>` containment, `Drive`/`Dry Run`/`Tutor` postures, opt-in `/mcp/computer-use`, `Smart`/`Fast` local profiles, phonetic STT alignment, zero-VLM chess tracking, Dark/Light modes with 6 accent themes, a 60-second product film, a resumable Hugging Face GGUF Model Library, bundled offline Whisper STT, inline overlay replies, and a single-click SHA-256 auto-updating installer (`NothingSetup.exe`).
 - **JEE Visualizer v0.3.0:** Active iteration on the local-first Electron + Python media pipeline with SymPy verification, frame-aligned `edge-tts` / FFmpeg sync (≤ 40 ms drift audit), SQLite + FTS5 library search, and a bundled stdio MCP server.
 - **Null Authority & Academics:** Maintaining the published 30-flag TallDwarf writeup archive at [nullauthority.live](https://nullauthority.live) alongside CBSE Class 10 coursework, DevX Club responsibilities, and JEE 2029 preparation.
 
-<!-- Append newer monthly headings (e.g., ### 2027-01) directly above the previous month. -->
+<!-- Append newer monthly headings (e.g., ### 2027-02) directly above the previous month. -->
